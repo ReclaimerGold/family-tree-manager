@@ -1,3 +1,5 @@
+// Global styles first, so every component's own styles come after them and win ties (as Svelte's did).
+import './app.css';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
 	Form,
@@ -14,7 +16,6 @@ import {
 	useRouteLoaderData
 } from 'react-router';
 import type { Route } from './+types/root';
-import appCss from './app.css?url';
 import HowItWorks from './lib/HowItWorks.tsx';
 import { useClientHeight } from './lib/hooks.ts';
 import { initials } from './lib/people-format.ts';
@@ -23,8 +24,7 @@ import { userFromSession } from './lib/server/auth.ts';
 import { clientAddressContext, Cookies, cookiesContext, getUser, userContext } from './lib/server/context.ts';
 
 export const links: Route.LinksFunction = () => [
-	{ rel: 'icon', href: '/icon.svg' },
-	{ rel: 'stylesheet', href: appCss }
+	{ rel: 'icon', href: '/icon.svg' }
 ];
 
 // ---------- every request: limits, cross-site check, who's signed in, security headers ----------
@@ -186,6 +186,15 @@ function Shell({ children }: { children: ReactNode }) {
 	const [menuOpen, setMenuOpen] = useState(false);
 	const menuEl = useRef<HTMLDivElement>(null);
 	useEffect(() => setMenuOpen(false), [location.key]);
+	// After going to another page, focus starts again from the top of the page (as SvelteKit did), instead of
+	// staying on the link that was clicked. Changes within a page (search box, print options) keep their focus.
+	const lastPath = useRef(location.pathname);
+	useEffect(() => {
+		if (lastPath.current === location.pathname) return;
+		lastPath.current = location.pathname;
+		const active = document.activeElement;
+		if (active instanceof HTMLElement && active !== document.body && !active.hasAttribute('autofocus')) active.blur();
+	}, [location.pathname]);
 	useEffect(() => {
 		if (!menuOpen) return;
 		const onClick = (e: MouseEvent) => {

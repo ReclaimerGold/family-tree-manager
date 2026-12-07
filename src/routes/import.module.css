@@ -1,0 +1,6 @@
+.modes { border: 0; padding: 0; margin: 1rem 0 0; }
+.modes legend { font-weight: 600; margin-bottom: .5rem; }
+.mode { display: flex; gap: .6rem; align-items: flex-start; padding: .6rem .75rem; border: 1px solid var(--line-color); border-radius: .6em; margin: .4rem 0; cursor: pointer; font-weight: normal; }
+.mode:has(input:checked) { border-color: var(--brand); background: var(--box-color); }
+.mode input { margin-top: .3rem; }
+.tag { font-size: .75rem; background: var(--brand); color: #fff; border-radius: 1em; padding: .05rem .5rem; margin-left: .25rem; }

@@ -1,0 +1,5 @@
+.wrap { max-width: 680px; margin: 0 auto; }
+.lead { margin: -.3rem 0 1rem; }
+.sharebox { border-radius: 14px; margin-bottom: 1rem; display: grid; gap: .4rem; box-shadow: 0 1px 3px var(--person-box-shadow-1); }
+.memories { margin-top: .25rem; }
+.empty p { margin: .3rem 0; }

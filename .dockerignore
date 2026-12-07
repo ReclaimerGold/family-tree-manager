@@ -4,3 +4,4 @@ build
 .svelte-kit
 data
 .env
+.react-router

@@ -9,7 +9,7 @@ Import a GEDCOM (`.ged`) file from whatever you've been using, then browse it as
 relatives sign up with their name and date of birth. They find themselves in the tree, add photos and stories, and
 the whole thing slowly turns into something worth keeping.
 
-**Stack:** SvelteKit 3 (Svelte 5) · SQLite (better-sqlite3) · Node 22 · Docker + Caddy (automatic HTTPS).
+**Stack:** React 19 + React Router 8 · SQLite (better-sqlite3) · Node 22 · Docker + Caddy (automatic HTTPS).
 
 ## What's in it
 
@@ -63,6 +63,7 @@ Open the site, register with `ADMIN_EMAIL`'s address (that makes you the admin),
 ```bash
 npm test         # GEDCOM, dates, kinship, merge, permissions, print and more
 npm run check    # type check
+npm run build && npm start   # the production server (server.js) on port 3000
 ```
 
 ## Deploy to family.example.com

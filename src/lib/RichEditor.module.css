@@ -1,0 +1,14 @@
+.rich { border: 1px solid var(--line); border-radius: 12px; background: var(--field-color); overflow: hidden; position: relative; transition: border-color .15s, box-shadow .15s; }
+.rich:hover { border-color: var(--line-color); }
+.rich:focus-within { border-color: var(--link-color); box-shadow: 0 0 0 3px var(--focus-color); }
+.bar { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: .1rem; padding: .3rem .35rem; border-bottom: 1px solid var(--line); background: var(--field-color); position: sticky; top: 0; z-index: 1; }
+.bar button { flex: none; width: 2rem; height: 2rem; padding: 0; display: grid; place-items: center; background: none; border: 0; border-radius: 8px; color: var(--muted); }
+.bar button:hover:not(:disabled) { color: var(--ink); }
+.bar button:hover:not(:disabled) { background: var(--box-color); }
+.bar button.on { background: var(--box-color); color: var(--link-color); }
+.bar svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.sep { flex: 1 0 .4rem; }
+.area { min-height: 180px; max-height: 60vh; overflow: auto; }
+.area :global(.prose) { padding: .75rem .9rem; outline: none; min-height: 180px; }
+.area :global(.prose p.is-editor-empty:first-child::before) { content: attr(data-placeholder); color: var(--muted); float: left; height: 0; pointer-events: none; }
+.loading { position: absolute; left: .9rem; top: 3.3rem; }

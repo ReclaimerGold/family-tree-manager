@@ -1,0 +1,38 @@
+.fs { border: 0; margin: 0 0 1.1rem; padding: 0; min-width: 0; }
+.fs legend { font-size: 78%; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding: 0; margin-bottom: .1rem; }
+.fgrid { display: grid; gap: 0 .9rem; }
+.fgrid.names { grid-template-columns: 2fr 2fr 1fr 1.4fr; }
+.fgrid.two { grid-template-columns: 1.4fr 1fr; align-items: start; }
+.fgrid.attrs { grid-template-columns: 1fr 1fr; }
+.fgrid .wide { grid-column: 1 / -1; }
+.fgrid .hint { margin: .2rem 0 0; }
+.label { display: block; font-weight: bold; font-size: 93%; margin: .75rem 0 .3rem; }
+.seg { display: inline-flex; border: 1px solid var(--line-color); border-radius: 99px; padding: 3px; gap: 3px; background: var(--field-color); }
+.segopt { margin: 0; font-weight: 500; font-size: 100%; cursor: pointer; }
+.segopt input { position: absolute; opacity: 0; pointer-events: none; }
+.segopt span { display: block; padding: .25rem .95rem; border-radius: 99px; }
+.segopt:hover span { background: var(--button-hover); }
+.segopt input:checked + span { background: var(--person-box-color); color: var(--body-color); font-weight: 700; }
+.segopt.sex-M input:checked + span { background: #6b8fc7; }
+.segopt.sex-F input:checked + span { background: #d18aa5; }
+.segopt input:focus-visible + span { outline: 2px solid var(--link-color); outline-offset: 1px; }
+.check { margin-top: .2rem; }
+.height { display: flex; gap: .35rem; align-items: center; }
+.height input { width: 4.2rem; text-align: center; }
+.unit { color: var(--muted); margin-right: .4rem; }
+.more { margin: 0 0 1.1rem; border: 1px solid var(--line); border-radius: 12px; padding: 0 1rem; }
+.more[open] { padding-bottom: .4rem; }
+.more summary { cursor: pointer; padding: .8rem 0; display: flex; flex-direction: column; gap: .1rem; list-style: none; }
+.more summary::-webkit-details-marker { display: none; }
+.sumtitle { font-weight: 700; color: var(--link-color); }
+.sumtitle::before { content: '+ '; }
+.more[open] .sumtitle::before { content: '− '; }
+.more summary .muted { font-size: 88%; }
+@media (max-width: 700px) {
+	.fgrid.names { grid-template-columns: 1fr 1fr; }
+	.fgrid.names > :nth-child(1), .fgrid.names > :nth-child(2) { grid-column: span 2; }
+	.fgrid.two { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+	.fgrid.attrs { grid-template-columns: 1fr; }
+}

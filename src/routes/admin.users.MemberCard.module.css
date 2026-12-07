@@ -1,0 +1,21 @@
+.member { border-radius: 14px; display: grid; gap: .75rem; box-shadow: 0 1px 3px var(--person-box-shadow-1); position: relative; }
+.member.pending { border-color: #c79a4a; box-shadow: 0 0 0 3px color-mix(in srgb, #c79a4a 22%, transparent); }
+.member.off { opacity: .75; }
+.who { display: flex; gap: .8rem; align-items: center; }
+.who .avatar { width: 42px; height: 42px; font-size: 14px; }
+/* inside .member: as specific as Svelte's scoped rule, so it beats app.css's button.small / button.link */
+.member .small { font-size: 88%; }
+.you { margin-left: .45rem; font-size: 72%; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--body-color); background: var(--ok-color); border-radius: 99px; padding: 0 .45rem; vertical-align: 2px; }
+.controls { display: grid; grid-template-columns: 1fr 1fr 1.4fr auto; gap: .9rem; align-items: start; padding-top: .6rem; border-top: 1px solid var(--line); }
+.ctl label, .lbl { display: block; margin: 0 0 .25rem; font-size: 78%; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.ctl .hint { margin: .3rem 0 0; }
+.linked { display: flex; gap: .7rem; align-items: baseline; flex-wrap: wrap; min-height: 2rem; padding-top: .3rem; }
+.act { display: flex; flex-direction: column; align-items: flex-end; gap: .25rem; padding-top: 1.35rem; }
+.remove { position: absolute; top: .9rem; right: 1.1rem; }
+.member .danger-link { color: var(--danger); }
+@media (max-width: 760px) {
+	.controls { grid-template-columns: 1fr 1fr; }
+	.person { grid-column: span 2; }
+	.act { grid-column: span 2; align-items: stretch; padding-top: 0; }
+	.remove { position: static; }
+}

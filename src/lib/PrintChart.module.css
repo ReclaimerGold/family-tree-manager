@@ -1,0 +1,11 @@
+.printchart { display: block; overflow: hidden; width: 100%; height: 100%; }
+.card { fill: #fff; stroke: #7a675f; stroke-width: 1.5; }
+.accent { fill: #ded9d7; }
+.sex-M .accent { fill: #6b8fc7; }
+.sex-F .accent { fill: #d18aa5; }
+.ring { fill: none; stroke: #ded9d7; stroke-width: 1.5; }
+.dead .card { fill: #f6f2ed; }
+.focus .card { stroke: #3b2f29; stroke-width: 3; }
+.me .card { stroke: #4f7a4a; stroke-width: 2.5; }
+.ghost .card { fill: none; stroke-dasharray: 5 4; }
+.ghost { opacity: .6; }

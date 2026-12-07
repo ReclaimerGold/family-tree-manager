@@ -1,0 +1,36 @@
+.memory { background: var(--card); border: 1px solid var(--line-color); border-radius: 14px; padding: .9rem 1rem; box-shadow: 0 1px 3px var(--person-box-shadow-1); scroll-margin-top: 5rem; }
+.memory:target { box-shadow: 0 0 0 3px var(--focus-color); }
+/* direct children only: Svelte scoped these to the card's own markup, not the story's HTML or the composer */
+.memory > header { display: flex; gap: .65rem; align-items: center; }
+.av { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--person-box-color); color: var(--body-color); font-weight: 700; }
+.by { flex: 1; min-width: 0; }
+.name { font-weight: 700; color: var(--ink); }
+.small { font-size: 85%; }
+.av img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+.happened { display: inline-flex; align-items: center; gap: .4rem; margin-top: .65rem; padding: .2rem .7rem .2rem .55rem; border-radius: 99px;
+	background: color-mix(in srgb, var(--ink) 8%, transparent); font-weight: 600; font-size: 90%; }
+.happened svg { flex: none; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; color: var(--muted); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.more { position: relative; }
+.more > .link { font-size: 120%; letter-spacing: .1em; padding: .1rem .4rem; text-decoration: none; color: var(--muted); }
+.menu { position: absolute; right: 0; top: 100%; z-index: 5; background: var(--card); border: 1px solid var(--line-color); border-radius: 10px; padding: .25rem; min-width: 8rem;
+	box-shadow: 0 10px 30px var(--person-box-shadow-2); }
+.menu button { display: block; width: 100%; text-align: left; background: none; border: 0; border-radius: 6px; padding: .35rem .6rem; color: var(--ink); }
+.menu button:hover { background: var(--box-color); }
+.menu .dangerlink { color: var(--danger); }
+.about { margin-top: .5rem; color: var(--muted); }
+.memory > h3 { margin: .7rem 0 .2rem; font-size: 120%; }
+.story { margin-top: .5rem; overflow-wrap: anywhere; }
+.story.clamped { max-height: 22rem; overflow: hidden; -webkit-mask-image: linear-gradient(#000 75%, transparent); mask-image: linear-gradient(#000 75%, transparent); }
+/* .memory: so the global button:hover/:active don't win (Svelte's scoping class did that) */
+.memory .photo { display: block; width: calc(100% + 2rem); margin: .7rem -1rem 0; padding: 0; border: 0; border-radius: 0; background: #000; cursor: zoom-in; }
+.photo img { display: block; width: 100%; height: auto; max-height: 70vh; object-fit: contain; }
+.video { display: block; width: calc(100% + 2rem); margin: .7rem -1rem 0; max-height: 70vh; background: #000; }
+.caption { margin: .6rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.also { margin-top: .6rem; display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; }
+.tag { padding: .1rem .55rem; border-radius: 99px; background: var(--box-color); color: var(--ink); }
+.lightbox { max-width: 96vw; max-height: 96vh; padding: 0; border: 0; border-radius: 10px; background: #111; color: #eee; }
+.lightbox::backdrop { background: rgba(0, 0, 0, .85); }
+.lightbox img { display: block; max-width: 96vw; max-height: 86vh; }
+.lightbox p { margin: 0; padding: .6rem .9rem; white-space: pre-wrap; }
+.lightbox .close { position: absolute; top: .4rem; right: .4rem; border-radius: 99px; width: 2rem; height: 2rem; padding: 0; background: rgba(0, 0, 0, .6); color: #fff; border: 0; }

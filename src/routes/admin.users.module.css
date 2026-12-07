@@ -1,0 +1,5 @@
+.adminpage { max-width: 900px; margin: 0 auto; }
+.adminpage .lead { margin: .5rem 0 1rem; }
+.grouph { border: 0; font-size: 100%; margin: 1.4rem 0 .6rem; display: flex; gap: .5rem; align-items: center; }
+.count { font-size: 80%; background: var(--box-color); border-radius: 99px; padding: 0 .55rem; color: var(--muted); }
+.list { display: grid; gap: .8rem; }

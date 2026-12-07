@@ -1,0 +1,21 @@
+.lede { font-size: 1.05rem; }
+.stats { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 1.5rem; }
+.stats li { background: var(--box-color); border: 1px solid var(--line-color); border-radius: .6em; padding: .4rem .8rem; }
+.stats .warn { border-color: var(--alert-border-color); }
+.part { margin: 1.5rem 0; }
+/* doubled: as specific as Svelte's scoped rule, so it beats app.css's ul.plain */
+.plain.plain { list-style: none; padding: 0; margin: .5rem 0; }
+.plain.plain li { padding: .3rem 0; border-bottom: 1px solid var(--line); }
+.cols { columns: 2 18rem; }
+.cols li { break-inside: avoid; }
+.matches { width: 100%; border-collapse: collapse; margin: .5rem 0; }
+.matches th, .matches td { text-align: left; padding: .4rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.matches th { font-size: .85rem; color: var(--muted); font-weight: 600; }
+.matches td:first-child { width: 3rem; text-align: center; }
+.matches td input { width: 1.1rem; height: 1.1rem; }
+.part summary { cursor: pointer; }
+.part summary h2 { display: inline; font-size: 1.25rem; }
+.actions { position: sticky; bottom: 0; display: flex; gap: .75rem; align-items: center; padding: .75rem 0; background: var(--bg, var(--page-color, #fff)); border-top: 1px solid var(--line); margin-top: 1.5rem; }
+@media (max-width: 640px) {
+	.matches th:nth-child(4), .matches td:nth-child(4) { display: none; }
+}

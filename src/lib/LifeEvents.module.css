@@ -1,0 +1,11 @@
+.events { display: grid; gap: .7rem; }
+.ev { border: 1px solid var(--line); border-radius: 12px; padding: .7rem .9rem .8rem; background: var(--field-color); }
+.evtop { display: flex; gap: .6rem; align-items: center; }
+.evtop select { width: auto; font-weight: 700; }
+.evtop input { flex: 1; }
+.evtop .rm { margin-left: auto; color: var(--danger); }
+.evgrid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 0 .9rem; }
+.none { margin: 0; }
+.adders { display: flex; gap: .4rem; flex-wrap: wrap; align-items: center; }
+.adders .chipbtn { font-size: 90%; }
+@media (max-width: 600px) { .evgrid { grid-template-columns: 1fr; } }

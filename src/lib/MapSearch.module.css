@@ -1,0 +1,16 @@
+.msearch { position: relative; }
+.icon { position: absolute; left: .65rem; top: 50%; transform: translateY(-50%); fill: none; stroke: var(--muted); stroke-width: 1.8; stroke-linecap: round; pointer-events: none; }
+.msearch input { width: 100%; padding-left: 2.1rem; padding-right: 2rem; border-radius: 10px; }
+.msearch kbd { position: absolute; right: .6rem; top: 50%; transform: translateY(-50%); font: 11px/1 ui-monospace, monospace; color: var(--muted);
+	border: 1px solid var(--line-color); border-radius: 4px; padding: 2px 5px; pointer-events: none; }
+.msearch input:focus ~ kbd { display: none; }
+.msearch ul { position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 20; list-style: none; margin: 0; padding: .25rem; background: var(--card);
+	border: 1px solid var(--line-color); border-radius: 10px; box-shadow: 0 10px 30px var(--person-box-shadow-2); max-height: 60vh; overflow: auto; }
+.msearch li button { display: flex; gap: .55rem; align-items: flex-start; width: 100%; text-align: left; background: none; border: 0; border-radius: 7px; padding: .4rem .5rem; color: var(--ink); }
+.msearch li button.on, .msearch li button:hover { background: var(--box-color); }
+.who { display: flex; flex-wrap: wrap; column-gap: .4rem; min-width: 0; }
+.rel { flex-basis: 100%; font-size: 85%; color: var(--link-color); }
+.dot { flex: none; width: 9px; height: 9px; border-radius: 50%; margin-top: .4rem; background: var(--person-box-faded-color); }
+.dot.sex-M { background: #6b8fc7; }
+.dot.sex-F { background: #d18aa5; }
+.none { padding: .5rem .6rem; }

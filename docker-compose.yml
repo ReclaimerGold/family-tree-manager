@@ -3,9 +3,10 @@ services:
     build: .
     restart: unless-stopped
     environment:
-      # Must match the public URL exactly (SvelteKit uses it for CSRF checks and redirects).
+      # The public address. Form posts from it are trusted (the app also checks the address Caddy forwards).
       ORIGIN: https://${DOMAIN:-family.example.com}
-      # Behind Caddy: trust one proxy hop for the client IP (used by login rate limiting).
+      # Behind Caddy: trust its X-Forwarded-* headers (https, host) and one proxy hop for the client IP
+      # (used by login rate limiting).
       ADDRESS_HEADER: X-Forwarded-For
       XFF_DEPTH: "1"
       # Whoever registers with this email becomes the first administrator.
