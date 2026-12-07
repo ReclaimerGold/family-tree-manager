@@ -3,6 +3,9 @@
 	 * "How it works": a short animated film of the site, drawn live in the site's own style (no video file).
 	 * A clock moves through the scenes; each scene is plain HTML/SVG whose CSS animations restart when it's shown,
 	 * and pause when the film is paused.
+	 * Music: J.S. Bach, Prelude No. 1 in C major (BWV 846), recording from Musopen, CC0 / public domain
+	 * (https://commons.wikimedia.org/wiki/File:JS_Bach_-_Well_Tempered_Clavier_-_Prelude_in_Fugue_No.1_in_C_major.ogg).
+	 * It follows the film's clock: plays, pauses and seeks with it.
 	 */
 	import { onDestroy } from 'svelte';
 
@@ -34,6 +37,9 @@
 		typeof innerHeight === 'undefined' || innerHeight > 620 || (innerHeight > 500 && innerWidth >= 700 && innerWidth / innerHeight >= 4 / 3)
 	);
 	let listEl: HTMLOListElement | undefined = $state();
+	let music: HTMLAudioElement | undefined = $state();
+	let muted = $state(typeof localStorage !== 'undefined' && localStorage.getItem('howit-muted') === '1');
+	const VOLUME = 0.45;
 	const reduced = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 	const scene = $derived(Math.max(0, starts.findLastIndex((s) => t >= s - 1e-6)));
@@ -52,6 +58,7 @@
 		last = now;
 		if (t >= total) {
 			playing = false;
+			music?.pause();
 			return;
 		}
 		raf = requestAnimationFrame(frame);
@@ -62,14 +69,37 @@
 		last = performance.now();
 		cancelAnimationFrame(raf);
 		raf = requestAnimationFrame(frame);
+		if (music) {
+			music.volume = VOLUME;
+			syncMusic();
+			music.play().catch(() => {}); // blocked or failed: the film just plays silently
+		}
 	}
 	function pause() {
 		playing = false;
 		cancelAnimationFrame(raf);
+		music?.pause();
 	}
 	function seek(i: number) {
 		t = starts[Math.max(0, Math.min(SCENES.length - 1, i))];
 		seeks++;
+		syncMusic();
+	}
+	function syncMusic() {
+		if (!music) return;
+		try {
+			music.currentTime = Math.min(t, Number.isFinite(music.duration) ? music.duration : t);
+		} catch {
+			/* not loaded yet; it starts from wherever it can */
+		}
+	}
+	function toggleMute() {
+		muted = !muted;
+		try {
+			localStorage.setItem('howit-muted', muted ? '1' : '0');
+		} catch {
+			/* private mode */
+		}
 	}
 	function open() {
 		dialog?.showModal();
@@ -88,10 +118,14 @@
 		} else if (/^[1-9]$/.test(e.key) && +e.key <= CHAPTERS.length) {
 			seek(+e.key - 1);
 			if (!playing) play();
-		} else if (e.key === 'ArrowRight') seek(scene + 1);
+		} else if (e.key === 'm' || e.key === 'M') toggleMute();
+		else if (e.key === 'ArrowRight') seek(scene + 1);
 		else if (e.key === 'ArrowLeft') seek(t - starts[scene] > 1.5 ? scene : scene - 1);
 	}
-	onDestroy(() => { if (raf) cancelAnimationFrame(raf); });
+	onDestroy(() => {
+		if (raf) cancelAnimationFrame(raf);
+		music?.pause();
+	});
 </script>
 
 <button type="button" class="howbtn" class:compact onclick={open} aria-label="Watch how it works" title="Watch how it works">
@@ -100,6 +134,7 @@
 </button>
 
 <dialog bind:this={dialog} class="film" onclose={pause} onkeydown={onkey} aria-label="How the family tree works">
+	<audio bind:this={music} src="/audio/how-it-works.m4a" preload="none" {muted}></audio>
 	<div class="player" class:withlist={showList} class:hassub={width < 600 && scene < SCENES.length - 1}>
 		<div class="screen" bind:clientWidth={width}>
 			<div class="stage" class:paused={!playing} class:reduced class:tight={width < 600} style:--k={k}>
@@ -339,6 +374,12 @@
 				{/each}
 			</div>
 			<span class="time">{clock(t)} / {clock(total)}</span>
+			<button type="button" class="ctl snd" class:off={muted} onclick={toggleMute} aria-pressed={muted} aria-label={muted ? 'Turn music on' : 'Mute music'} title={muted ? 'Turn music on (M)' : 'Mute music (M)'}>
+				<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+					<path class="spk" d="M3.5 7.5h3l4-3.5v12l-4-3.5h-3z" />
+					{#if muted}<path d="M13.5 7.5l4 5M17.5 7.5l-4 5" />{:else}<path d="M13.5 7.2a4 4 0 0 1 0 5.6M15.6 5a7 7 0 0 1 0 10" />{/if}
+				</svg>
+			</button>
 			<button type="button" class="ctl list" class:on={showList} onclick={() => (showList = !showList)} aria-expanded={showList} aria-controls="film-chapters" aria-label="Chapters" title="Chapters">
 				<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M7 5.5h9M7 10h9M7 14.5h9" /><circle cx="3.8" cy="5.5" r="1.1" /><circle cx="3.8" cy="10" r="1.1" /><circle cx="3.8" cy="14.5" r="1.1" /></svg>
 			</button>
@@ -395,6 +436,11 @@
 	.ctl.list svg { fill: currentColor; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
 	.ctl.list.on { background: #fff; color: #3a2e28; }
 	.ctl.list:hover:not(.on) { background: rgba(255,255,255,.3); }
+	.ctl.snd { background: rgba(255,255,255,.16); color: #fff; }
+	.ctl.snd svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+	.ctl.snd svg .spk { fill: currentColor; }
+	.ctl.snd.off { color: rgba(255,255,255,.6); }
+	.ctl.snd:hover { background: rgba(255,255,255,.3); }
 
 	/* chapter list */
 	@media (min-width: 700px) and (min-aspect-ratio: 4/3) {

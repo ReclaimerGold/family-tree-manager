@@ -23,7 +23,8 @@ the whole thing slowly turns into something worth keeping.
 - **Adoption, step-parents, fostering and guardians** done properly, not bolted on.
 - **"Dates to check".** A list of everyone whose dates don't add up, so you can clean up the mess your old software
   left behind.
-- **A "How it works" tour** in the header, with chapters, so nobody has to ask you how to use it.
+- **A "How it works" tour** in the header, with chapters and a bit of quiet piano, so nobody has to ask you how to
+  use it.
 - **GEDCOM in and out.** Merge files without wrecking what's there, and download everything as `/export.ged` any time.
 
 ## Who can do what
@@ -165,6 +166,13 @@ across pages. Your browser's print dialog does the rest; choose "Save as PDF" th
   relationships and events. It never overwrites, and it never gives someone a second set of parents (those
   differences are listed instead). Merging the same file twice adds nothing.
 - **Add everyone as new people** appends the file as-is (for an unrelated family).
+
+## Credits
+
+The tour's music is J.S. Bach's Prelude No. 1 in C major (BWV 846), a [Musopen](https://musopen.org) recording
+released under [CC0](https://creativecommons.org/publicdomain/zero/1.0/) via
+[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:JS_Bach_-_Well_Tempered_Clavier_-_Prelude_in_Fugue_No.1_in_C_major.ogg).
+No strings attached, which is exactly how family music should be.
 
 ## I built this because I really really really am tired of crappy family tree software.
 
