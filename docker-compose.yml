@@ -1,0 +1,38 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      # Must match the public URL exactly (SvelteKit uses it for CSRF checks and redirects).
+      ORIGIN: https://${DOMAIN:-family.example.com}
+      # Behind Caddy: trust one proxy hop for the client IP (used by login rate limiting).
+      ADDRESS_HEADER: X-Forwarded-For
+      XFF_DEPTH: "1"
+      # Whoever registers with this email becomes the first administrator.
+      ADMIN_EMAIL: ${ADMIN_EMAIL:?set ADMIN_EMAIL in .env}
+      # "false" = every registration waits for admin approval, even if name + DOB match someone in the tree.
+      AUTO_APPROVE_MATCHED: ${AUTO_APPROVE_MATCHED:-true}
+    volumes:
+      - family-data:/data
+    expose:
+      - "3000"
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN:-family.example.com}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - app
+
+volumes:
+  family-data:
+  caddy-data:
+  caddy-config:

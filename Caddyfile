@@ -1,0 +1,9 @@
+{$DOMAIN} {
+	encode zstd gzip
+	reverse_proxy app:3000
+	header Strict-Transport-Security "max-age=31536000"
+	request_body {
+		# videos for memories can be up to 500 MB (the app enforces tighter limits per route)
+		max_size 520MB
+	}
+}

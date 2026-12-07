@@ -1,0 +1,41 @@
+{
+	"name": "family-tree-manager",
+	"version": "0.0.1",
+	"private": true,
+	"type": "module",
+	"imports": {
+		"#lib/*": "./src/lib/*"
+	},
+	"scripts": {
+		"dev": "vite dev",
+		"build": "vite build",
+		"preview": "vite preview",
+		"start": "node build",
+		"test": "vitest run",
+		"make-admin": "node scripts/make-admin.mjs",
+		"prepare": "svelte-kit sync || echo ''",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch"
+	},
+	"devDependencies": {
+		"@sveltejs/adapter-auto": "^8.0.1",
+		"@sveltejs/kit": "^3.2.0",
+		"@sveltejs/vite-plugin-svelte": "^7.3.1",
+		"@types/better-sqlite3": "^9.6.0",
+		"@types/node": "^26.6.11",
+		"svelte": "^5.57.3",
+		"svelte-check": "^4.7.8",
+		"typescript": "^6.0.3",
+		"vite": "^8.3.8",
+		"vitest": "^5.1.2"
+	},
+	"dependencies": {
+		"@sveltejs/adapter-node": "^6.0.6",
+		"@tiptap/core": "^3.35.1",
+		"@tiptap/extensions": "^3.35.1",
+		"@tiptap/pm": "^3.35.1",
+		"@tiptap/starter-kit": "^3.35.1",
+		"better-sqlite3": "^13.2.0",
+		"sharp": "^0.35.6"
+	}
+}
