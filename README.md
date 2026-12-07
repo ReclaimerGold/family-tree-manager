@@ -113,3 +113,7 @@ volume.
   relationships and events; it never overwrites, and it never gives someone a second set of parents (those
   differences are listed instead). Merging the same file twice adds nothing.
 - **Add everyone as new people** appends the file as-is (for an unrelated family).
+
+## I built this because I really really really am tired of crappy family tree software.
+
+Host it yourself. Live. Breathe. Build. Remember. Don't ever forget those you love.
