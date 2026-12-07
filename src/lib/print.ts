@@ -72,7 +72,8 @@ export function readOptions(q: URLSearchParams): Omit<PrintOptions, 'include'> &
 		include: inc === null ? null : PART_ORDER.filter((p) => inc.split(',').includes(p)),
 		paper: q.get('paper') === 'a4' ? 'a4' : 'letter',
 		orient: q.get('orient') === 'landscape' ? 'landscape' : 'portrait',
-		split: q.get('split') === '1'
+		// big charts are spread over pages unless asked not to: one squeezed page can't be read
+		split: q.get('split') !== '0'
 	};
 }
 
@@ -86,7 +87,7 @@ export function optionsQuery(o: PrintOptions): string {
 	q.set('include', PART_ORDER.filter((p) => o.include.includes(p)).join(','));
 	q.set('paper', o.paper);
 	q.set('orient', o.orient);
-	if (o.split) q.set('split', '1');
+	if (!o.split) q.set('split', '0');
 	return q.toString();
 }
 
@@ -183,7 +184,7 @@ export function pageBox(paper: Paper, orient: Orient): PageBox {
 /** Below this a chart's names (13px on screen) print smaller than about 5pt. */
 export const MIN_READABLE = 0.5;
 /** Don't blow a small chart up past this. */
-export const MAX_SCALE = 1.25;
+export const MAX_SCALE = 1.6;
 /** Space kept around a chart's outermost boxes, in layout units. */
 export const CHART_PAD = 24;
 

@@ -9,6 +9,7 @@ import {
 	estimatePages,
 	familyIds,
 	fitScale,
+	MAX_SCALE,
 	optionsQuery,
 	pageBox,
 	readOptions,
@@ -24,7 +25,7 @@ const P = (id: number): PersonSummary => ({ id, given: `P${id}`, surname: 'X', s
 describe('options in the address', () => {
 	it('reads defaults and clamps bad values', () => {
 		const o = readOptions(new URLSearchParams('person=abc&scope=nope&up=99&down=-3&paper=a5&orient=sideways'));
-		expect(o).toEqual({ person: null, scope: 'tree', up: 8, down: 1, include: null, paper: 'letter', orient: 'portrait', split: false });
+		expect(o).toEqual({ person: null, scope: 'tree', up: 8, down: 1, include: null, paper: 'letter', orient: 'portrait', split: true });
 	});
 
 	it('keeps only known parts, in a fixed order', () => {
@@ -43,7 +44,8 @@ describe('options in the address', () => {
 		const q = optionsQuery({ person: 1, scope: 'person', up: 3, down: 2, include: [], paper: 'letter', orient: 'portrait', split: false });
 		expect(q).not.toContain('up=');
 		expect(q).not.toContain('down=');
-		expect(q).not.toContain('split');
+		expect(q).toContain('split=0');
+		expect(optionsQuery({ person: 1, scope: 'person', up: 3, down: 2, include: [], paper: 'letter', orient: 'portrait', split: true })).not.toContain('split');
 	});
 
 	it('suggests the directory rather than profiles for big selections', () => {
@@ -116,7 +118,7 @@ describe('fitting a chart', () => {
 	it('shrinks to the tighter side and caps growth', () => {
 		expect(fitScale(2000, 500, 1000, 1000)).toBe(0.5);
 		expect(fitScale(500, 4000, 1000, 1000)).toBe(0.25);
-		expect(fitScale(100, 100, 1000, 1000)).toBe(1.25);
+		expect(fitScale(100, 100, 1000, 1000)).toBe(MAX_SCALE);
 		expect(fitScale(100, 100, 1000, 1000, 1)).toBe(1);
 	});
 

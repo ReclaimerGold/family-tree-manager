@@ -15,7 +15,7 @@
 		layout: Layout;
 		/** The part of the drawing to show (layout units). */
 		view: Rect;
-		/** Size on the page, CSS px. */
+		/** Largest size on the page, CSS px. It shrinks to fit whatever paper it is actually printed on. */
 		width: number;
 		height: number;
 		focusId?: number | null;
@@ -50,8 +50,8 @@
 <svg
 	class="printchart"
 	viewBox="{view.x} {view.y} {view.width} {view.height}"
-	{width}
-	{height}
+	style:max-width="{width}px"
+	style:max-height="{height}px"
 	preserveAspectRatio="xMidYMid meet"
 	role="img"
 	aria-label="Family tree chart"
@@ -99,7 +99,7 @@
 </svg>
 
 <style>
-	.printchart { display: block; overflow: hidden; }
+	.printchart { display: block; overflow: hidden; width: 100%; height: 100%; }
 	.card { fill: #fff; stroke: #7a675f; stroke-width: 1.5; }
 	.accent { fill: #ded9d7; }
 	.sex-M .accent { fill: #6b8fc7; }

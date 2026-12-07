@@ -96,13 +96,31 @@
 			let n = 0;
 			for (const s of el.querySelectorAll<HTMLElement>('.sheet')) {
 				if (s.classList.contains('fixed')) n += 1;
-				else n += Math.max(1, Math.ceil((s.offsetHeight - pb.top - pb.bottom - 4) / pb.contentHeight));
+				else if (s.classList.contains('directory')) n += tablePages(s);
+				// layout sizes (offset*), which the preview's zoom doesn't change; a pixel over is a page over
+				else n += Math.max(1, Math.ceil((s.scrollHeight - pb.top - pb.bottom - 0.5) / pb.contentHeight));
 			}
 			measured = n;
 		});
 		return () => cancelAnimationFrame(id);
 	});
 	const pages = $derived(measured ?? estimate.total);
+	/** Pages a long table takes, broken the way the browser does: whole rows, with the header repeated on each page. */
+	function tablePages(sheet: HTMLElement): number {
+		const table = sheet.querySelector('table');
+		if (!table) return 1;
+		const head = table.tHead?.offsetHeight ?? 0;
+		let pages = 1;
+		let used = table.offsetTop - pb.top + head;
+		for (const tr of table.tBodies[0]?.rows ?? []) {
+			if (used + tr.offsetHeight > pb.contentHeight + 0.5) {
+				pages++;
+				used = head;
+			}
+			used += tr.offsetHeight;
+		}
+		return pages;
+	}
 
 	// ----- fitting the preview on screen -----
 	let previewW = $state(0);
@@ -437,12 +455,12 @@
 		/* faint lines where a long sheet will run onto another page */
 		background: linear-gradient(to bottom, transparent calc(100% - 1px), #d8cfc6 calc(100% - 1px)) content-box 0 0 / 100% var(--ch) repeat-y, #fff;
 	}
-	.sheet.fixed { height: var(--ph); overflow: hidden; background: #fff; }
-	.runhead { display: flex; justify-content: space-between; gap: 1rem; height: 22px; margin-bottom: 12px; padding-bottom: 4px; border-bottom: 1px solid #e3d9cd;
+	.sheet.fixed { height: var(--ph); overflow: hidden; background: #fff; display: flex; flex-direction: column; }
+	.runhead { flex: none; display: flex; justify-content: space-between; gap: 1rem; height: 22px; margin-bottom: 12px; padding-bottom: 4px; border-bottom: 1px solid #e3d9cd;
 		font-size: 8pt; color: #8a7d74; white-space: nowrap; overflow: hidden; }
 	.runhead span:first-child { overflow: hidden; text-overflow: ellipsis; }
 
-	.cover .coverbody { height: calc(100% - 34px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; }
+	.cover .coverbody { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; }
 	.eyebrow { margin: 0; font-size: 10pt; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #7a675f; }
 	.cover h1 { margin: 0; font-size: 30pt; line-height: 1.15; font-weight: 700; color: #1f1915; text-wrap: balance; max-width: 90%; }
 	.sub { margin: 0; font-size: 12pt; color: #6b5e55; }
@@ -457,11 +475,11 @@
 	.contents li span:last-child { color: #6b5e55; white-space: nowrap; }
 	.prepared { margin: 26px 0 0; font-size: 9.5pt; color: #8a7d74; }
 
-	.charthead { height: 46px; }
+	.charthead { flex: none; height: 46px; }
 	.charthead h2, .dirhead h2 { margin: 0; padding: 0; border: 0; font-size: 15pt; line-height: 1.2; color: #1f1915; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 	.charthead p, .dirhead p { margin: 1px 0 0; font-size: 9pt; color: #6b5e55; }
-	.chartarea { height: calc(var(--ch) - 34px - 46px - 26px - 6px); display: grid; place-items: center; overflow: hidden; }
-	.key { display: flex; gap: 16px; align-items: center; justify-content: center; flex-wrap: wrap; height: 26px; font-size: 8pt; color: #6b5e55; }
+	.chartarea { flex: 1 1 0; min-height: 0; margin-bottom: 6px; display: grid; place-items: center; overflow: hidden; }
+	.key { flex: none; display: flex; gap: 16px; align-items: center; justify-content: center; flex-wrap: wrap; height: 26px; font-size: 8pt; color: #6b5e55; }
 	.key span { display: inline-flex; gap: 5px; align-items: center; }
 	.key svg { fill: none; }
 	.sw { display: inline-block; width: 9px; height: 9px; border-radius: 2px; background: #ded9d7; }
@@ -500,9 +518,9 @@
 		.sheets { display: block; width: auto; transform: none !important; gap: 0; opacity: 1; }
 		.sheet { width: auto; min-height: 0; padding: 0; box-shadow: none; border-radius: 0; background: #fff; }
 		.sheet + .sheet { break-before: page; }
-		.sheet.fixed { height: calc(var(--ch) - 2px); }
-		.chartarea { height: calc(var(--ch) - 34px - 46px - 26px - 6px); }
-		.cover .coverbody { height: calc(100% - 40px); }
+		/* a full page of whatever paper it's printed on (in print, 100vh is the page area inside the margins),
+		   so a cover or chart never spills onto a second sheet or leaves half of one empty */
+		.sheet.fixed { height: 100vh; break-inside: avoid; }
 		.sw, .bigav, :global(.printchart), :global(.pav), :global(.dot) { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 	}
 </style>
