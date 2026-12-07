@@ -1,0 +1,15 @@
+.datefield { min-width: 0; }
+.dlabel { display: block; font-weight: bold; font-size: 93%; margin: .75rem 0 .25rem; }
+.drow { display: flex; gap: .35rem; align-items: center; flex-wrap: wrap; }
+.drow.second { margin-top: .35rem; }
+.drow input, .drow select { width: auto; min-width: 0; }
+.qq { flex: 0 0 6.6rem; }
+.dd { flex: 0 0 3.6rem; text-align: center; }
+.mm { flex: 1 1 5.6rem; }
+.yy { flex: 0 0 4.6rem; text-align: center; }
+.and { flex: 0 0 6.6rem; text-align: right; color: var(--muted); padding-right: .3rem; }
+.dnote { font-size: 84%; color: var(--muted); margin-top: .25rem; min-height: 1.2em; }
+.dnote.warn { color: #9a6a1f; }
+.pick { display: inline; }
+.dnote .link { font-size: inherit; }
+@media (max-width: 420px) { .qq, .and { flex-basis: 100%; text-align: left; } }

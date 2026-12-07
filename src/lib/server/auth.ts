@@ -1,6 +1,6 @@
 import { createHash, randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
 import { promisify } from 'node:util';
-import type { Cookies } from '@sveltejs/kit';
+import type { Cookies } from './context.ts';
 import { accessFor, type Access, type Role, type Status } from '#lib/permissions.ts';
 import { getDb } from './db';
 

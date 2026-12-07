@@ -1,5 +1,5 @@
-import { error, redirect } from '@sveltejs/kit';
-import type { SessionUser } from './auth';
+import type { SessionUser } from './auth.ts';
+import { error, redirect } from './http.ts';
 
 export function requireReader(user: SessionUser | null): SessionUser {
 	if (!user) redirect(303, '/login');
