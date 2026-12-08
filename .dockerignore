@@ -1,7 +1,36 @@
+# Only what the build needs goes into the image.
 .git
+.github
 node_modules
 build
-.svelte-kit
-data
-.env
 .react-router
+.svelte-kit
+.vite
+.cache
+coverage
+test-results
+playwright-report
+
+# Local data and secrets never enter the image
+data
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+.env
+.env.*
+
+# Logs, editors, OS
+*.log
+*.pid
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+
+# Deployment files that don't belong inside the container
+Dockerfile
+.dockerignore
+docker-compose.yml
+Caddyfile
