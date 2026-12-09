@@ -5,10 +5,9 @@ services:
     environment:
       # The public address. Form posts from it are trusted (the app also checks the address Caddy forwards).
       ORIGIN: https://${DOMAIN:-family.example.com}
-      # Behind Caddy: trust its X-Forwarded-* headers (https, host) and one proxy hop for the client IP
-      # (used by login rate limiting).
-      ADDRESS_HEADER: X-Forwarded-For
-      XFF_DEPTH: "1"
+      # Behind Caddy: trust its X-Forwarded-* headers (https, host). Caddy puts the visitor's address in
+      # X-Real-IP (used by login rate limiting), also when another proxy sits in front of it.
+      ADDRESS_HEADER: X-Real-IP
       # Whoever registers with this email becomes the first administrator.
       ADMIN_EMAIL: ${ADMIN_EMAIL:?set ADMIN_EMAIL in .env}
       # "false" = every registration waits for admin approval, even if name + DOB match someone in the tree.
@@ -25,7 +24,8 @@ services:
       - "80:80"
       - "443:443"
     environment:
-      DOMAIN: ${DOMAIN:-family.example.com}
+      # DOMAIN gets automatic HTTPS. Set SITE_ADDRESS=:80 when a proxy in front of Caddy already handles HTTPS.
+      SITE_ADDRESS: ${SITE_ADDRESS:-${DOMAIN:-family.example.com}}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy-data:/data

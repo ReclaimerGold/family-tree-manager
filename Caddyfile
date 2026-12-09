@@ -1,6 +1,21 @@
-{$DOMAIN} {
+{
+	servers {
+		# A proxy in front of Caddy (Ferrix, a tunnel, a load balancer) on a private network handles
+		# HTTPS and says who the visitor is in X-Forwarded-*. Trust it, and take the visitor's address
+		# from the right-most untrusted hop so a visitor can't pick their own.
+		trusted_proxies static private_ranges
+		trusted_proxies_strict
+	}
+}
+
+# DOMAIN by default: Caddy gets a certificate and redirects http to https.
+# SITE_ADDRESS=:80 when a proxy in front already handles HTTPS: plain http for any hostname.
+{$SITE_ADDRESS} {
 	encode zstd gzip
-	reverse_proxy app:3000
+	reverse_proxy app:3000 {
+		# the visitor's address for login rate limiting (the app's ADDRESS_HEADER)
+		header_up X-Real-IP {client_ip}
+	}
 	header Strict-Transport-Security "max-age=31536000"
 	request_body {
 		# videos for memories can be up to 500 MB (the app enforces tighter limits per route)

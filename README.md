@@ -85,8 +85,14 @@ the whole thing. Downloading `/export.ged` now and then doesn't hurt either.
 
 Already registered but not an admin? `docker compose exec app npm run make-admin -- you@example.com`.
 
-Already running a reverse proxy? Drop the `caddy` service and proxy to the `app` container on port 3000. Keep
-`ORIGIN`, `ADDRESS_HEADER` and `XFF_DEPTH` set to match your proxy.
+Already running a reverse proxy? Either keep Caddy behind it with `SITE_ADDRESS=:80` in `.env` (your proxy handles
+HTTPS and sends plain http to port 80; Caddy trusts its `X-Forwarded-*` headers from private addresses), or drop the
+`caddy` service and proxy to the `app` container on port 3000, with `ORIGIN`, `ADDRESS_HEADER` and `XFF_DEPTH` set
+to match your proxy.
+
+On a host like Ferrix that runs the stack behind its own HTTPS proxy, set `SITE_ADDRESS=:80` and `DOMAIN` to the
+address people visit. Without it Caddy redirects every request to https, the proxy sends it back as http, and the
+browser stops with "too many redirects".
 
 ## The tree map
 
