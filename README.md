@@ -181,6 +181,20 @@ released under [CC0](https://creativecommons.org/publicdomain/zero/1.0/) via
 [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:JS_Bach_-_Well_Tempered_Clavier_-_Prelude_in_Fugue_No.1_in_C_major.ogg).
 No strings attached, which is exactly how family music should be.
 
+## License
+
+Copyright (C) 2026 Ryan T. M. Reiffenberger
+
+Family Tree Manager is free software: you can use it, change it and share it under the terms of the
+[GNU Affero General Public License](LICENSE), version 3 or (at your option) any later version. It comes with no
+warranty.
+
+In short: run it for your family as you like. If you change it and let other people use your changed version over
+the web, you have to offer them its source code under the same license (section 13 of the AGPL). A link to your fork
+on the site is enough.
+
+The tour music has its own terms (CC0, see Credits above).
+
 ## I built this because I really really really am tired of crappy family tree software.
 
 Host it yourself. Live. Breathe. Build. Remember. Don't ever forget those you love.
