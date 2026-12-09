@@ -1,7 +1,7 @@
 .profile { display: grid; grid-template-columns: minmax(0, 1fr) 340px; grid-template-areas: 'hero hero' 'main side'; gap: 1.25rem; align-items: start; }
 .hero { grid-area: hero; }
 .main { grid-area: main; display: grid; gap: 1.25rem; min-width: 0; }
-.side { grid-area: side; position: sticky; top: 1rem; }
+.side { grid-area: side; position: sticky; top: 1rem; display: grid; gap: 1.25rem; }
 .card { border-radius: 14px; box-shadow: 0 1px 3px var(--person-box-shadow-1); }
 .card > h2, .sechead h2 { margin: 0 0 .6rem; padding: 0; border: 0; font-size: 112%; }
 .sechead { display: flex; justify-content: space-between; align-items: center; gap: .75rem; margin-bottom: .4rem; }

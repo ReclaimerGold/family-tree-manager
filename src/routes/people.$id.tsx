@@ -9,6 +9,7 @@ import { LINK_CHOICES, asLink, childWord, parentWord, type Link as LinkType } fr
 import MemoryCard from '#lib/MemoryCard.tsx';
 import MemoryComposer, { type MemoryKind } from '#lib/MemoryComposer.tsx';
 import { ageText, fullName, initials, lifespan, nameParts, type PersonSummary } from '#lib/people-format.ts';
+import { isGone, kindText, ownerYears, petLabel, petYears, speciesIcon } from '#lib/pets.ts';
 import ProfilePhoto from '#lib/ProfilePhoto.tsx';
 import RelativeForm from '#lib/RelativeForm.tsx';
 import { getUser } from '#lib/server/context.ts';
@@ -35,6 +36,7 @@ import {
 	setChildLink,
 	setCoupleStatus
 } from '#lib/server/people.ts';
+import { petsOf } from '#lib/server/pets.ts';
 import { kinContext, relationsTo } from '#lib/server/relations.ts';
 import { lifeOf } from '#lib/server/timeline.ts';
 import { useUser } from '#lib/user.ts';
@@ -76,6 +78,7 @@ export function loader({ params, context }: Route.LoaderArgs) {
 		parentFamilies: parents,
 		partnerFamilies: partnerFamilies(id),
 		life: lifeOf(id),
+		pets: petsOf(id),
 		memories: withAuthorRelations(listMemories(user, { personId: id, limit: 200 }), summary)
 	};
 }
@@ -259,7 +262,7 @@ export default function Person({ loaderData: data }: Route.ComponentProps) {
 	const n = nameParts(p);
 	// "?share=1" (from the map) opens the composer straight away.
 	const startOpen: MemoryKind | null = searchParams.get('share') === 'photo' ? 'photo' : searchParams.get('share') ? 'story' : null;
-	const counts = data.memories.reduce((cn, m) => ((cn[m.kind] += 1), cn), { story: 0, photo: 0, video: 0 });
+	const counts = data.memories.reduce((cn, m) => ((cn[m.kind] += m.kind === 'photo' ? Math.max(1, m.media.length) : 1), cn), { story: 0, photo: 0, video: 0 });
 	/** How the child is related to partner 1 or 2 of a family. */
 	const linkIn = (f: Fam, child: number, slot: 0 | 1): LinkType => f.rels[child]?.[slot] ?? 'birth';
 	const parentsNow = data.parentFamilies
@@ -493,6 +496,39 @@ export default function Person({ loaderData: data }: Route.ComponentProps) {
 							</p>
 						)}
 					</section>
+
+					{(data.pets.length > 0 || canEdit) && (
+						<section className={c('card family petcard')} aria-labelledby="pets-h">
+							<div className={c('sechead')}>
+								<h2 id="pets-h">Pets</h2>
+								{canEdit && data.pets.length > 0 && (
+									<Link className={c('small noprint')} to={`/pets/new?owner=${p.id}`}>
+										+ Add a pet
+									</Link>
+								)}
+							</div>
+							{data.pets.length > 0 ? (
+								<div className={c('group')}>
+									{data.pets.map((pet) => (
+										<Link key={pet.id} className={c('prow')} to={`/pets/${pet.id}`}>
+											<span className={c('avatar sm pet', { dead: isGone(pet) })} aria-hidden="true">
+												{pet.photo ? <img src={pet.photo} alt="" /> : speciesIcon(pet.species)}
+											</span>
+											<span className={c('pbody')}>
+												<span className={c('pname')}>{petLabel(pet)}</span>
+												<span className={c('pmeta')}>{[kindText(pet), ownerYears(pet) || petYears(pet)].filter(Boolean).join(' · ')}</span>
+											</span>
+										</Link>
+									))}
+								</div>
+							) : (
+								<p className={c('muted empty')}>
+									{`No pets recorded for ${firstName(p)} yet. `}
+									<Link to={`/pets/new?owner=${p.id}`}>Add one</Link>
+								</p>
+							)}
+						</section>
+					)}
 				</aside>
 
 				<div className={c('main')}>

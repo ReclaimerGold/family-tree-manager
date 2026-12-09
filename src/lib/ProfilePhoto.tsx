@@ -3,7 +3,7 @@
  * new one, drag and zoom it into the circle, or remove it. The square crop is made in the browser and uploaded
  * like any other photo (the server re-encodes it and strips location data).
  */
-import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import { useFetcher } from 'react-router';
 import { scoped } from './css.ts';
 import { fullName, initials } from './people-format.ts';
@@ -39,11 +39,14 @@ function zoomed(v: View, nat: Size, z: number, cx = STAGE / 2, cy = STAGE / 2): 
 export default function ProfilePhoto({
 	person,
 	canChange = false,
-	dead = false
+	dead = false,
+	pet = null
 }: {
 	person: { id: number; given: string; surname: string; suffix?: string; sex: 'M' | 'F' | 'U'; photo?: string | null };
 	canChange?: boolean;
 	dead?: boolean;
+	/** A pet's picture instead: its name, the icon shown when there's no picture, and where to post. */
+	pet?: { name: string; icon: ReactNode; action: string } | null;
 }) {
 	const dialog = useRef<HTMLDialogElement>(null);
 	const fileInput = useRef<HTMLInputElement>(null);
@@ -58,7 +61,8 @@ export default function ProfilePhoto({
 	const fetcher = useFetcher<{ photoError?: string; photoSaved?: boolean }>();
 	const sent = useRef(false);
 
-	const name = fullName(person);
+	const name = pet ? pet.name : fullName(person);
+	const ini = pet ? pet.icon : initials(person);
 	const scale = baseOf(nat) * view.zoom;
 	const dw = nat.w * scale;
 	const dh = nat.h * scale;
@@ -177,7 +181,7 @@ export default function ProfilePhoto({
 		fd.set('intent', 'setPhoto');
 		for (const [k, v] of Object.entries(fields)) fd.set(k, v);
 		sent.current = true;
-		fetcher.submit(fd, { method: 'post', action: `/people/${person.id}` });
+		fetcher.submit(fd, { method: 'post', action: pet?.action ?? `/people/${person.id}` });
 	}
 	useEffect(() => {
 		if (!sent.current || fetcher.state !== 'idle') return;
@@ -217,7 +221,7 @@ export default function ProfilePhoto({
 		post({ remove: '1' });
 	}
 
-	const sexClass = `sex-${person.sex}`;
+	const sexClass = pet ? 'petpp' : `sex-${person.sex}`;
 	return (
 		<>
 			{canChange || person.photo ? (
@@ -228,7 +232,7 @@ export default function ProfilePhoto({
 					aria-label={canChange ? (person.photo ? `Change ${name}’s profile picture` : `Add a profile picture of ${name}`) : `View ${name}’s profile picture`}
 					title={canChange ? (person.photo ? 'Change profile picture' : 'Add a profile picture') : undefined}
 				>
-					{person.photo ? <img src={person.photo} alt="" /> : <span className={c('ini')}>{initials(person)}</span>}
+					{person.photo ? <img src={person.photo} alt="" /> : <span className={c('ini', { peticon: !!pet })}>{ini}</span>}
 					{canChange && (
 						<span className={c('cam')} aria-hidden="true">
 							<svg viewBox="0 0 20 20" width="15" height="15">
@@ -240,7 +244,7 @@ export default function ProfilePhoto({
 				</button>
 			) : (
 				<div className={c('pp', sexClass, { dead })} aria-hidden="true">
-					<span className={c('ini')}>{initials(person)}</span>
+					<span className={c('ini', { peticon: !!pet })}>{ini}</span>
 				</div>
 			)}
 
@@ -307,16 +311,20 @@ export default function ProfilePhoto({
 									}}
 									aria-label={person.photo ? 'Upload a new picture' : 'Upload a picture'}
 								>
-									{person.photo ? <img src={person.photo} alt={`Profile picture of ${name}`} /> : <span>{initials(person)}</span>}
+									{person.photo ? <img src={person.photo} alt={`Profile picture of ${name}`} /> : <span>{ini}</span>}
 								</button>
 							) : (
 								<div className={c('big', sexClass)}>
-									{person.photo ? <img src={person.photo} alt={`Profile picture of ${name}`} /> : <span>{initials(person)}</span>}
+									{person.photo ? <img src={person.photo} alt={`Profile picture of ${name}`} /> : <span>{ini}</span>}
 								</div>
 							)}
 							{canChange && (
 								<p className={c('hint')}>
-									{person.photo ? 'Shown on their page, in the family lists and on the tree.' : 'Choose a clear picture of their face. You can drag it here too.'}
+									{person.photo
+										? 'Shown on their page, in the family lists and on the tree.'
+										: pet
+											? `Choose a clear picture of ${pet.name}. You can drag it here too.`
+											: 'Choose a clear picture of their face. You can drag it here too.'}
 								</p>
 							)}
 						</>

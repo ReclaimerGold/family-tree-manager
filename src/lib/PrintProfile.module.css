@@ -44,6 +44,18 @@
 .mem:last-child { border-bottom: 0; }
 .mem > h5 { margin: 0 0 2px; font-size: 12pt; }
 .mby { margin: 0 0 6px; font-size: 9pt; color: #6b5e55; }
+/* a memory with several photos: a grid that may run over onto the next page, never splitting a photo */
+.mem.hasalbum { break-inside: auto; }
+.album { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 4px 0; }
+.album figure { margin: 0; break-inside: avoid; }
+.album img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; }
+.album figcaption { font-size: 8.5pt; color: #5b5148; margin-top: 2px; line-height: 1.3; }
 .mimg { display: block; max-width: 100%; max-height: 4.5in; border-radius: 6px; margin: 4px 0; }
 .caption { margin: 4px 0 0; font-size: 10pt; font-style: italic; }
 .mem .prose { font-size: 10.5pt; }
+
+.pets { list-style: none; margin: 0; padding: 0; font-size: 10pt; display: grid; grid-template-columns: repeat(auto-fill, minmax(3.3in, 1fr)); gap: 4px 16px; }
+.pets li { display: flex; gap: 8px; align-items: center; break-inside: avoid; }
+.petav { flex: none; width: 26px; height: 26px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; font-size: 14px; background: #f3eee8;
+	print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.petav img { width: 100%; height: 100%; object-fit: cover; }

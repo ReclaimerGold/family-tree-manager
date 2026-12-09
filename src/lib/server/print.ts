@@ -5,6 +5,7 @@ import { childWord, parentWord, type Link } from '#lib/links.ts';
 import { hasMarriage, partnerWord, type CoupleStatus } from '#lib/couples.ts';
 import { whenText } from '#lib/memory-when.ts';
 import { fullName, nameParts, type PersonSummary } from '#lib/people-format.ts';
+import { kindText, ownerYears, petLabel, petYears, speciesIcon } from '#lib/pets.ts';
 import { bySurname, defaultParts, familyIds, treeIds, type Part, type PrintOptions, type Scope } from '#lib/print.ts';
 import { layoutForest, layoutTree, type DescendantNode, type Layout } from '#lib/tree-layout.ts';
 import type { SessionUser } from './auth';
@@ -12,6 +13,7 @@ import { getDb } from './db';
 import { factsOf } from './facts';
 import { listMemories, withAuthorRelations } from './memories';
 import { ancestorTree, descendantTree, getSummaries, parentFamilies, partnerFamilies, wholeForest, type FamilyView } from './people';
+import { petsOf } from './pets';
 import { kinContext, relationsTo, type KinContext } from './relations';
 import { lifeOf, type Moment } from './timeline';
 
@@ -41,7 +43,10 @@ export interface PrintMemory {
 	html: string;
 	caption: string;
 	when: string;
-	media: { url: string; kind: 'image' | 'video' } | null;
+	/** Photos (each with its own caption) or a video; empty for a story. */
+	media: { url: string; kind: 'image' | 'video'; caption: string }[];
+	/** Pets the memory is also about, by name. */
+	pets: string[];
 	author: string;
 	authorRelation: string;
 }
@@ -53,6 +58,8 @@ export interface PrintProfile {
 	parents: { people: Kinsman[]; note: string }[];
 	partners: { partner: Kinsman | null; children: Kinsman[] }[];
 	siblings: Kinsman[];
+	/** Their pets: "Max 🌈", "Golden Retriever · 2009–2023 · 2009–2015". */
+	pets: { name: string; icon: string; photo: string | null; meta: string }[];
 	memories: PrintMemory[];
 }
 
@@ -209,12 +216,24 @@ function profileOf(id: number, user: SessionUser, ctx: KinContext, withMemories:
 				html: m.html,
 				caption: m.caption,
 				when: whenText({ mode: m.happenedMode, happened: m.happened, time: m.happenedTime }),
-				media: m.media ? { url: m.media.url, kind: m.media.kind } : null,
+				media: m.media.map((x) => ({ url: x.url, kind: x.kind, caption: x.caption })),
+				pets: m.pets.map(petLabel),
 				author: m.author.name,
 				authorRelation: m.authorRelation
 			}))
 		: [];
-	return { id, attributes: factsOf(id).attributes, moments: lifeOf(id).moments, parents, partners, siblings, memories };
+	const first = (me ? nameParts(me).given.split(' ')[0] : '') || 'them';
+	const pets = petsOf(id).map((pet) => {
+		// "1998–2005" stays on one line
+		const together = ownerYears(pet).replace('–', '\u2060–\u2060');
+		return {
+			name: petLabel(pet),
+			icon: speciesIcon(pet.species),
+			photo: pet.photo,
+			meta: [kindText(pet), petYears(pet), together && together !== petYears(pet) ? `with ${first} ${together}` : ''].filter(Boolean).join(' · ')
+		};
+	});
+	return { id, attributes: factsOf(id).attributes, moments: lifeOf(id).moments, parents, partners, siblings, pets, memories };
 }
 
 /** More profile pages than this are never built in one go. */

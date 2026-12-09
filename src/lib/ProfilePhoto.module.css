@@ -53,3 +53,7 @@ button.big:hover { filter: brightness(1.05); }
 	.pp { width: 64px; height: 64px; font-size: 22px; }
 	.cam { width: 24px; height: 24px; }
 }
+/* a pet without a picture shows its animal, on a soft background */
+.pp .peticon { font-size: 40px; line-height: 1; }
+.pp.petpp, button.pp.petpp:hover, .big.petpp { background: color-mix(in srgb, var(--ink) 9%, var(--card)); }
+.big .peticon, .big > span:only-child { line-height: 1; }

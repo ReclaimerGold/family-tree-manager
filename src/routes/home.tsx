@@ -8,6 +8,7 @@ import { CHILD_TAG, PARENT_TAG } from '#lib/links.ts';
 import { STATUS_TAG } from '#lib/couples.ts';
 import { formatDate } from '#lib/dates.ts';
 import { fullName, initials, lifespan, nameParts, type PersonSummary } from '#lib/people-format.ts';
+import { kindText, petLabel, speciesIcon } from '#lib/pets.ts';
 import { BOX_W, layoutForest, layoutTree, type AncestorNode, type DescendantNode, type Layout } from '#lib/tree-layout.ts';
 import { useUser } from '#lib/user.ts';
 import { getUser } from '#lib/server/context.ts';
@@ -16,6 +17,7 @@ import { requireAdmin } from '#lib/server/guards.ts';
 import { error, redirect } from '#lib/server/http.ts';
 import { memoryCounts } from '#lib/server/memories.ts';
 import { allSummaries, familyLinks, getPerson, loadMap, stats, wholeForest } from '#lib/server/people.ts';
+import { petsByOwner } from '#lib/server/pets.ts';
 import { SAMPLE_LOGINS, hasSample, loadSample, removeSample } from '#lib/server/sample.ts';
 import styles from './home.module.css';
 import type { Route } from './+types/home';
@@ -43,7 +45,8 @@ export function loader({ request, context }: Route.LoaderArgs) {
 		sampleLogins: SAMPLE_LOGINS,
 		me: getUser(context)?.personId ?? null,
 		families: familyLinks(),
-		counts: memoryCounts()
+		counts: memoryCounts(),
+		pets: petsByOwner()
 	};
 	const focusId = personId(url.searchParams.get('focus'));
 	const up = depth(url.searchParams.get('up'), 3);
@@ -108,7 +111,7 @@ interface MemoryPreview {
 	title: string;
 	caption: string;
 	html: string;
-	media: { url: string; kind: 'image' | 'video' } | null;
+	media: { url: string; kind: 'image' | 'video' }[];
 	author: { name: string };
 }
 type Moment = { label: string; date: string; place: string; detail: string; kind: string; other?: { id: number; name: string } };
@@ -382,6 +385,7 @@ export default function Home({ loaderData: data }: Route.ComponentProps) {
 							emphasis={emphasis}
 							me={me}
 							counts={data.counts}
+							pets={data.pets}
 							describe={describe}
 							navigate={navigate}
 							oncenter={onmapcenter}
@@ -622,6 +626,19 @@ export default function Home({ loaderData: data }: Route.ComponentProps) {
 					{chips(selFam.partners.length > 1 ? 'Partners' : 'Partner', selFam.partners, (id) => STATUS_TAG[coupleStatus(kin, sel.id, id)])}
 					{chips('Children', selFam.children, (id) => CHILD_TAG[linkOf(kin, sel.id, id)])}
 					{chips('Siblings', selFam.siblings)}
+					{(data.pets[sel.id]?.length ?? 0) > 0 && (
+						<div className={c('famrow')}>
+							<span className={c('famlabel')}>Pets</span>{' '}
+							<span className={c('famchips')}>
+								{data.pets[sel.id].slice(0, 8).map((pet) => (
+									<Link key={pet.id} className={c('pchip petchip')} to={`/pets/${pet.id}`} title={kindText(pet)}>
+										<span aria-hidden="true">{speciesIcon(pet.species)}</span> {petLabel(pet)}
+									</Link>
+								))}
+								{data.pets[sel.id].length > 8 && <span className={c('muted')}>{`+${data.pets[sel.id].length - 8}`}</span>}
+							</span>
+						</div>
+					)}
 					{!selFam.parents.length && !selFam.partners.length && !selFam.children.length && (
 						<p className={c('muted small')} style={{ margin: 0 }}>
 							No family recorded yet.
@@ -675,9 +692,9 @@ export default function Home({ loaderData: data }: Route.ComponentProps) {
 							{memories.items.map((m) => (
 								<li key={m.id}>
 									<Link to={`/people/${sel.id}#memory-${m.id}`}>
-										{m.media?.kind === 'image' ? (
-											<img src={m.media.url} alt="" loading="lazy" />
-										) : m.media?.kind === 'video' ? (
+										{m.media[0]?.kind === 'image' ? (
+											<img src={m.media[0].url} alt="" loading="lazy" />
+										) : m.media[0]?.kind === 'video' ? (
 											<span className={c('vthumb')} aria-hidden="true">
 												▶
 											</span>
@@ -687,7 +704,7 @@ export default function Home({ loaderData: data }: Route.ComponentProps) {
 											</span>
 										)}{' '}
 										<span className={c('mtext')}>
-											{previewText(m) || (m.kind === 'photo' ? 'Photo' : 'Video')}
+											{previewText(m) || (m.kind === 'photo' ? (m.media.length > 1 ? `${m.media.length} photos` : 'Photo') : 'Video')}
 											<small className={c('muted')}>{m.author.name}</small>
 										</span>
 									</Link>

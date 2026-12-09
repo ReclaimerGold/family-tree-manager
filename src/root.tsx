@@ -124,7 +124,7 @@ export function Layout({ children }: { children: ReactNode }) {
 	);
 }
 
-type IconName = 'tree' | 'people' | 'memories' | 'me' | 'plus';
+type IconName = 'tree' | 'people' | 'pets' | 'memories' | 'me' | 'plus';
 function Icon({ name }: { name: IconName }) {
 	return (
 		<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
@@ -141,6 +141,14 @@ function Icon({ name }: { name: IconName }) {
 					<path d="M3 20c.6-3.4 3-5.5 6-5.5s5.4 2.1 6 5.5" />
 					<circle cx="17" cy="9" r="2.6" />
 					<path d="M16.5 14.6c2.3.2 4 1.9 4.5 4.6" />
+				</>
+			) : name === 'pets' ? (
+				<>
+					<ellipse cx="5.5" cy="10" rx="1.9" ry="2.4" />
+					<ellipse cx="9.4" cy="5.6" rx="1.9" ry="2.5" />
+					<ellipse cx="14.6" cy="5.6" rx="1.9" ry="2.5" />
+					<ellipse cx="18.5" cy="10" rx="1.9" ry="2.4" />
+					<path d="M12 11.5c-2.6 0-5.5 3.6-5.5 6.2 0 1.6 1.2 2.5 2.7 2.5 1.2 0 1.8-.6 2.8-.6s1.6.6 2.8.6c1.5 0 2.7-.9 2.7-2.5 0-2.6-2.9-6.2-5.5-6.2z" />
 				</>
 			) : name === 'memories' ? (
 				<>
@@ -225,6 +233,7 @@ function Shell({ children }: { children: ReactNode }) {
 						<nav className="mainnav" aria-label="Main">
 							<Link to="/" aria-current={here('/')}>Tree</Link>
 							<Link to="/people" aria-current={here('/people')}>People</Link>
+							<Link to="/pets" aria-current={here('/pets')}>Pets</Link>
 							<Link to="/memories" aria-current={here('/memories')}>Memories</Link>
 						</nav>
 					) : (
@@ -262,6 +271,7 @@ function Shell({ children }: { children: ReactNode }) {
 										{mine && <Link role="menuitem" to={`/?at=${user.personId}`}>Me on the tree</Link>}
 										{user.canRead && <Link role="menuitem" to="/print">Print or save as PDF</Link>}
 										{user.canEdit && <Link role="menuitem" to="/people/new">Add a person</Link>}
+										{user.canEdit && <Link role="menuitem" to="/pets/new">Add a pet</Link>}
 										{user.canAdmin && (
 											<>
 												<div className="menusep" role="separator"></div>
@@ -298,6 +308,7 @@ function Shell({ children }: { children: ReactNode }) {
 				<nav className="tabbar" aria-label="Main">
 					<Link to="/" aria-current={here('/')}><Icon name="tree" /><span>Tree</span></Link>
 					<Link to="/people" aria-current={here('/people')}><Icon name="people" /><span>People</span></Link>
+					<Link to="/pets" aria-current={here('/pets')}><Icon name="pets" /><span>Pets</span></Link>
 					<Link to="/memories" aria-current={here('/memories')}><Icon name="memories" /><span>Memories</span></Link>
 					{mine ? (
 						<Link to={mine} aria-current={here(mine)}><Icon name="me" /><span>Me</span></Link>

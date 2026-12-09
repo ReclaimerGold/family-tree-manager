@@ -182,8 +182,10 @@ export function purgeOrphanMedia() {
 	const rows = db
 		.prepare(
 			`SELECT id, file FROM media m
-			  WHERE NOT EXISTS (SELECT 1 FROM memories WHERE media_id = m.id)
+			  WHERE NOT EXISTS (SELECT 1 FROM memory_media WHERE media_id = m.id)
+			    AND NOT EXISTS (SELECT 1 FROM memories WHERE media_id = m.id)
 			    AND NOT EXISTS (SELECT 1 FROM persons WHERE photo_id = m.id)
+			    AND NOT EXISTS (SELECT 1 FROM pets WHERE photo_id = m.id)
 			    AND created_at < datetime('now', '-1 day')`
 		)
 		.all() as { id: number; file: string }[];
@@ -193,26 +195,36 @@ export function purgeOrphanMedia() {
 	}
 }
 
+/** Whether a memory, a person or a pet still uses this upload. */
+export function mediaInUse(id: number): boolean {
+	return !!getDb()
+		.prepare(
+			`SELECT EXISTS (SELECT 1 FROM memory_media WHERE media_id = @id) OR EXISTS (SELECT 1 FROM memories WHERE media_id = @id)
+			     OR EXISTS (SELECT 1 FROM persons WHERE photo_id = @id) OR EXISTS (SELECT 1 FROM pets WHERE photo_id = @id) AS used`
+		)
+		.pluck()
+		.get({ id });
+}
+
 /**
- * Give a person a profile picture (an image this user just uploaded), or take it away with null.
- * The picture it replaces is deleted unless a memory also uses it.
+ * Give a person or a pet a profile picture (an image this user just uploaded), or take it away with null.
+ * The picture it replaces is deleted unless something else also uses it.
  */
-export function setPersonPhoto(personId: number, mediaId: number | null, userId: number) {
+export function setProfilePhoto(table: 'persons' | 'pets', id: number, mediaId: number | null, userId: number) {
 	const db = getDb();
-	const person = db.prepare('SELECT photo_id FROM persons WHERE id = ?').get(personId) as { photo_id: number | null } | undefined;
-	if (!person) throw new UserError('That person no longer exists.');
+	const row = db.prepare(`SELECT photo_id FROM ${table} WHERE id = ?`).get(id) as { photo_id: number | null } | undefined;
+	if (!row) throw new UserError(table === 'pets' ? 'That pet is no longer in the tree.' : 'That person no longer exists.');
 	if (mediaId != null) {
 		const m = getMedia(mediaId);
 		if (!m || m.kind !== 'image') throw new UserError('That picture couldn’t be found. Please upload it again.');
 		if (m.user_id !== userId) throw new UserError('Please upload the picture again.');
 	}
-	db.prepare("UPDATE persons SET photo_id = ?, updated_at = datetime('now') WHERE id = ?").run(mediaId, personId);
-	const old = person.photo_id;
-	if (old != null && old !== mediaId) {
-		const used = db.prepare('SELECT (SELECT COUNT(*) FROM memories WHERE media_id = ?) + (SELECT COUNT(*) FROM persons WHERE photo_id = ?) AS n').get(old, old) as { n: number };
-		if (!used.n) deleteMediaFile(old);
-	}
+	db.prepare(`UPDATE ${table} SET photo_id = ?, updated_at = datetime('now') WHERE id = ?`).run(mediaId, id);
+	const old = row.photo_id;
+	if (old != null && old !== mediaId && !mediaInUse(old)) deleteMediaFile(old);
 }
+
+export const setPersonPhoto = (personId: number, mediaId: number | null, userId: number) => setProfilePhoto('persons', personId, mediaId, userId);
 
 export function deleteMediaFile(id: number) {
 	const m = getMedia(id);

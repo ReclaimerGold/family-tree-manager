@@ -1,5 +1,7 @@
 import { getDb } from './db';
 import { importGedcom } from './importer';
+import { purgeUntaggedMemories } from './memories';
+import { deletePet } from './pets';
 
 export const SAMPLE_NAME = 'Sample family';
 
@@ -87,9 +89,16 @@ export function removeSample() {
 	const ids = importIds();
 	if (!ids.length) return;
 	const marks = ids.map(() => '?').join(',');
+	// pets that belonged only to sample people go with them
+	const petIds = db
+		.prepare(`SELECT DISTINCT o.pet_id FROM pet_owners o JOIN persons p ON p.id = o.person_id WHERE p.import_id IN (${marks})`)
+		.pluck()
+		.all(...ids) as number[];
 	db.transaction(() => {
 		db.prepare(`DELETE FROM families WHERE import_id IN (${marks})`).run(...ids);
 		db.prepare(`DELETE FROM persons WHERE import_id IN (${marks})`).run(...ids);
 		db.prepare(`DELETE FROM imports WHERE id IN (${marks})`).run(...ids);
 	})();
+	for (const id of petIds) if (!db.prepare('SELECT 1 FROM pet_owners WHERE pet_id = ?').get(id)) deletePet(id);
+	purgeUntaggedMemories();
 }

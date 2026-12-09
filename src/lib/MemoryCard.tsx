@@ -1,9 +1,10 @@
-import { Fragment, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { Link, useFetcher } from 'react-router';
 import { scoped } from './css.ts';
-import MemoryComposer from './MemoryComposer.tsx';
+import MemoryComposer, { isPet, type Subject } from './MemoryComposer.tsx';
 import { whenText, type WhenMode } from './memory-when.ts';
 import { fullName, initials, type PersonSummary } from './people-format.ts';
+import { petLabel, type PetSummary } from './pets.ts';
 import type { RichNode } from './richtext.ts';
 import styles from './MemoryCard.module.css';
 
@@ -21,11 +22,12 @@ export interface MemoryCardData {
 	happenedTime?: string;
 	createdAt: string;
 	updatedAt: string;
-	media: { url: string; kind: 'image' | 'video'; width: number | null; height: number | null } | null;
+	media: { id: number; url: string; kind: 'image' | 'video'; width: number | null; height: number | null; caption: string }[];
 	author: { id: number | null; name: string; personId: number | null; photo?: string | null };
 	/** e.g. "Timothy’s son", worked out on the server. */
 	authorRelation?: string;
 	people: PersonSummary[];
+	pets: PetSummary[];
 	mine: boolean;
 	canDelete: boolean;
 }
@@ -51,6 +53,101 @@ export function ago(sqlTime: string, now = Date.now()): string {
 }
 
 const KIND = { story: 'Story', photo: 'Photo', video: 'Video' } as const;
+/** The tiles a collage shows before "+N". */
+const COLLAGE = 5;
+
+type Photo = MemoryCardData['media'][number];
+
+/** Several photos as a neat collage; a tap opens the viewer on that photo. */
+function Collage({ photos, author, onopen }: { photos: Photo[]; author: string; onopen: (i: number) => void }) {
+	const shown = photos.slice(0, COLLAGE);
+	const extra = photos.length - shown.length;
+	return (
+		<div className={c('collage', `n${Math.min(photos.length, COLLAGE)}`)}>
+			{shown.map((ph, i) => (
+				<button
+					key={ph.id}
+					type="button"
+					className={c('cell')}
+					onClick={() => onopen(i)}
+					aria-label={extra > 0 && i === shown.length - 1 ? `View all ${photos.length} photos` : `View photo ${i + 1} of ${photos.length}`}
+				>
+					<img src={ph.url} alt={ph.caption || `Photo ${i + 1} shared by ${author}`} loading="lazy" />
+					{extra > 0 && i === shown.length - 1 && <span className={c('plus')}>{`+${extra}`}</span>}
+				</button>
+			))}
+		</div>
+	);
+}
+
+/** Full-screen photos: arrows, arrow keys or a swipe move between them. */
+function Viewer({ photos, start, caption, onclose }: { photos: Photo[]; start: number; caption: string; onclose: () => void }) {
+	const dlg = useRef<HTMLDialogElement>(null);
+	const [i, setI] = useState(start);
+	const swipe = useRef<{ x: number; y: number } | null>(null);
+	const n = photos.length;
+	const go = (d: number) => setI((x) => (x + d + n) % n);
+	useEffect(() => {
+		dlg.current?.showModal();
+	}, []);
+	const ph = photos[i];
+	function onkey(e: KeyboardEvent) {
+		if (e.key === 'ArrowRight') go(1);
+		else if (e.key === 'ArrowLeft') go(-1);
+		else if (e.key === 'Home') setI(0);
+		else if (e.key === 'End') setI(n - 1);
+		else return;
+		e.preventDefault();
+	}
+	function down(e: PointerEvent) {
+		if (e.pointerType !== 'mouse') swipe.current = { x: e.clientX, y: e.clientY };
+	}
+	function up(e: PointerEvent) {
+		const s = swipe.current;
+		swipe.current = null;
+		if (!s) return;
+		const dx = e.clientX - s.x;
+		if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(e.clientY - s.y)) go(dx < 0 ? 1 : -1);
+	}
+	const words = ph.caption || (n === 1 ? caption : '');
+	return (
+		<dialog
+			ref={dlg}
+			className={c('viewer')}
+			onClose={onclose}
+			onKeyDown={onkey}
+			onClick={(e) => e.target === dlg.current && dlg.current?.close()}
+			aria-label={n > 1 ? `Photo ${i + 1} of ${n}` : 'Photo'}
+		>
+			<div className={c('stage')} onPointerDown={down} onPointerUp={up} onPointerCancel={() => (swipe.current = null)}>
+				<img key={ph.id} src={ph.url} alt={ph.caption || `Photo ${i + 1}`} draggable={false} />
+				{n > 1 && (
+					<>
+						<button type="button" className={c('nav prev')} aria-label="Previous photo" onClick={() => go(-1)}>
+							‹
+						</button>
+						<button type="button" className={c('nav next')} aria-label="Next photo" onClick={() => go(1)}>
+							›
+						</button>
+					</>
+				)}
+			</div>
+			{(words || n > 1) && (
+				<div className={c('vbar')}>
+					{n > 1 && <span className={c('count')} aria-live="polite">{`${i + 1} / ${n}`}</span>}
+					{words && <p>{words}</p>}
+				</div>
+			)}
+			{/* the next and previous photos, loaded ahead so moving between them is instant */}
+			<div hidden>
+				{n > 1 && [photos[(i + 1) % n], photos[(i - 1 + n) % n]].map((x) => <img key={x.id} src={x.url} alt="" />)}
+			</div>
+			<button type="button" className={c('close')} aria-label="Close" onClick={() => dlg.current?.close()}>
+				✕
+			</button>
+		</dialog>
+	);
+}
 
 export default function MemoryCard({
 	m,
@@ -59,8 +156,8 @@ export default function MemoryCard({
 	me = null
 }: {
 	m: MemoryCardData;
-	/** The person whose page this is (to leave them out of "also about"). */
-	about?: PersonSummary | null;
+	/** The person (or pet) whose page this is (to leave them out of "also about"). */
+	about?: Subject | null;
 	/** Show who the memory is about (on the family-wide feed). */
 	showAbout?: boolean;
 	me?: { given: string; surname: string; photo?: string | null } | null;
@@ -68,11 +165,19 @@ export default function MemoryCard({
 	const [editing, setEditing] = useState(false);
 	const [expanded, setExpanded] = useState(false);
 	const [menu, setMenu] = useState(false);
-	const lightbox = useRef<HTMLDialogElement>(null);
+	const [viewing, setViewing] = useState<number | null>(null);
 	const del = useFetcher();
 
 	const long = m.kind === 'story' && m.html.length > 1400;
-	const others = m.people.filter((p) => p.id !== about?.id);
+	const aboutPet = !!about && isPet(about);
+	const others = m.people.filter((p) => aboutPet || p.id !== about?.id);
+	const otherPets = m.pets.filter((p) => !aboutPet || p.id !== about?.id);
+	const photos = m.media.filter((x) => x.kind === 'image');
+	const video = m.media.find((x) => x.kind === 'video');
+	const aboutAll: { key: string; to: string; label: string }[] = [
+		...m.people.map((p) => ({ key: `p${p.id}`, to: `/people/${p.id}`, label: fullName(p) })),
+		...m.pets.map((p) => ({ key: `pet${p.id}`, to: `/pets/${p.id}`, label: `${petLabel(p)} 🐾` }))
+	];
 	const authorParts = m.author.name.split(' ');
 	// when it happened, as the sharer gave it (the time it was posted is shown separately as "Shared …")
 	const when = whenText({ mode: m.happenedMode ?? 'text', happened: m.happened, time: m.happenedTime ?? '' });
@@ -99,7 +204,7 @@ export default function MemoryCard({
 								{m.authorRelation && <span className={c('muted')}> · {m.authorRelation}</span>}
 							</div>
 							<div className={c('muted small')}>
-								{`${KIND[m.kind]} · Shared `}
+								{`${m.kind === 'photo' && photos.length > 1 ? `${photos.length} photos` : KIND[m.kind]} · Shared `}
 								{/* relative to "now", which differs a little between the server and the browser */}
 								<time dateTime={m.createdAt.replace(' ', 'T') + 'Z'} title={m.createdAt + ' UTC'} suppressHydrationWarning>
 									{ago(m.createdAt)}
@@ -153,10 +258,10 @@ export default function MemoryCard({
 					{showAbout && (
 						<div className={c('about small')}>
 							About
-							{m.people.map((p, i) => (
-								<Fragment key={p.id}>
-									{i ? (i === m.people.length - 1 ? ' and ' : ', ') : ' '}
-									<Link to={`/people/${p.id}`}>{fullName(p)}</Link>
+							{aboutAll.map((x, i) => (
+								<Fragment key={x.key}>
+									{i ? (i === aboutAll.length - 1 ? ' and ' : ', ') : ' '}
+									<Link to={x.to}>{x.label}</Link>
 								</Fragment>
 							))}
 						</div>
@@ -184,39 +289,38 @@ export default function MemoryCard({
 								</button>
 							)}
 						</>
-					) : m.media?.kind === 'image' ? (
-						<>
-							<button type="button" className={c('photo')} onClick={() => lightbox.current?.showModal()} aria-label="View photo full size">
-								<img
-									src={m.media.url}
-									alt={m.caption || `Photo shared by ${m.author.name}`}
-									loading="lazy"
-									width={m.media.width ?? undefined}
-									height={m.media.height ?? undefined}
-								/>
-							</button>
-							<dialog ref={lightbox} className={c('lightbox')} onClick={(e) => e.target === lightbox.current && lightbox.current?.close()}>
-								<img src={m.media.url} alt={m.caption || 'Photo'} />
-								{m.caption && <p>{m.caption}</p>}
-								<button type="button" className={c('close')} aria-label="Close" onClick={() => lightbox.current?.close()}>
-									✕
-								</button>
-							</dialog>
-						</>
-					) : m.media?.kind === 'video' ? (
-						<video className={c('video')} src={`${m.media.url}#t=0.1`} controls playsInline preload="metadata"></video>
+					) : photos.length === 1 ? (
+						<button type="button" className={c('photo')} onClick={() => setViewing(0)} aria-label="View photo full size">
+							<img
+								src={photos[0].url}
+								alt={m.caption || `Photo shared by ${m.author.name}`}
+								loading="lazy"
+								width={photos[0].width ?? undefined}
+								height={photos[0].height ?? undefined}
+							/>
+						</button>
+					) : photos.length > 1 ? (
+						<Collage photos={photos} author={m.author.name} onopen={setViewing} />
+					) : video ? (
+						<video className={c('video')} src={`${video.url}#t=0.1`} controls playsInline preload="metadata"></video>
 					) : (
 						<p className={c('muted')}>{`This ${m.kind} is no longer available.`}</p>
 					)}
+					{viewing != null && photos.length > 0 && <Viewer photos={photos} start={viewing} caption={m.caption} onclose={() => setViewing(null)} />}
 
 					{m.caption && m.kind !== 'story' && <p className={c('caption')}>{m.caption}</p>}
 
-					{others.length > 0 && !showAbout && (
+					{others.length + otherPets.length > 0 && !showAbout && (
 						<div className={c('also small')}>
 							<span className={c('muted')}>Also about</span>
 							{others.map((p) => (
 								<Link key={p.id} className={c('tag')} to={`/people/${p.id}`}>
 									{fullName(p)}
+								</Link>
+							))}
+							{otherPets.map((p) => (
+								<Link key={`pet-${p.id}`} className={c('tag')} to={`/pets/${p.id}`}>
+									{`🐾 ${petLabel(p)}`}
 								</Link>
 							))}
 						</div>

@@ -8,6 +8,7 @@ export default [
 	route('api/media', 'routes/api.media.ts'),
 	route('api/memories', 'routes/api.memories.ts'),
 	route('api/people', 'routes/api.people.ts'),
+	route('api/pets', 'routes/api.pets.ts'),
 	route('api/people/:id/life', 'routes/api.people.$id.life.ts'),
 
 	// signed out, or waiting for approval
@@ -23,6 +24,10 @@ export default [
 		route('people/:id', 'routes/people.$id.tsx'),
 		route('people/:id/edit', 'routes/people.$id.edit.tsx'),
 		route('people/:id/tree', 'routes/people.$id.tree.ts'),
+		route('pets', 'routes/pets.tsx'),
+		route('pets/new', 'routes/pets.new.tsx'),
+		route('pets/:id', 'routes/pets.$id.tsx'),
+		route('pets/:id/edit', 'routes/pets.$id.edit.tsx'),
 		route('memories', 'routes/memories.tsx'),
 		route('print', 'routes/print.tsx'),
 		route('import', 'routes/import.tsx'),

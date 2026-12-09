@@ -142,6 +142,24 @@ export default function PrintProfile({ row, profile, memories = false }: { row: 
 				)}
 			</div>
 
+			{profile.pets.length > 0 && (
+				<section className={c('ppsec')}>
+					<h3>Pets</h3>
+					<ul className={c('pets')}>
+						{profile.pets.map((pet, i) => (
+							<li key={i}>
+								<span className={c('petav')} aria-hidden="true">
+									{pet.photo ? <img src={pet.photo} alt="" /> : pet.icon}
+								</span>
+								<span>
+									<span className={c('kname')}>{pet.name}</span> <span className={c('kmeta')}>{pet.meta}</span>
+								</span>
+							</li>
+						))}
+					</ul>
+				</section>
+			)}
+
 			{p.notes && (
 				<section className={c('ppsec')}>
 					<h3>Notes</h3>
@@ -177,12 +195,25 @@ export default function PrintProfile({ row, profile, memories = false }: { row: 
 				<section className={c('ppsec')}>
 					<h3>Memories</h3>
 					{profile.memories.map((m) => (
-						<article key={m.id} className={c('mem')}>
+						<article key={m.id} className={c('mem', { hasalbum: m.media.length > 1 })}>
 							{m.title && <h5>{m.title}</h5>}
-							<p className={c('mby')}>{[m.when, `Shared by ${m.author}${m.authorRelation ? ` (${m.authorRelation})` : ''}`].filter(Boolean).join(' · ')}</p>
-							{m.media?.kind === 'image' ? (
-								<img className={c('mimg')} src={m.media.url} alt={m.caption || m.title || 'Photo'} />
-							) : m.media?.kind === 'video' ? (
+							<p className={c('mby')}>
+								{[m.when, `Shared by ${m.author}${m.authorRelation ? ` (${m.authorRelation})` : ''}`, m.pets.length ? `with ${m.pets.join(', ')}` : '']
+									.filter(Boolean)
+									.join(' · ')}
+							</p>
+							{m.media.length > 1 ? (
+								<div className={c('album')}>
+									{m.media.map((x, i) => (
+										<figure key={i}>
+											<img src={x.url} alt={x.caption || `Photo ${i + 1}`} />
+											{x.caption && <figcaption>{x.caption}</figcaption>}
+										</figure>
+									))}
+								</div>
+							) : m.media[0]?.kind === 'image' ? (
+								<img className={c('mimg')} src={m.media[0].url} alt={m.caption || m.title || 'Photo'} />
+							) : m.media[0]?.kind === 'video' ? (
 								<p className={c('m')}>A video, which can be watched in the family tree online.</p>
 							) : null}
 							{m.kind === 'story' && m.html && <div className={c('prose')} dangerouslySetInnerHTML={{ __html: m.html }} />}

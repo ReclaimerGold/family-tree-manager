@@ -9,6 +9,8 @@
 .face img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .face.me { width: 40px; height: 40px; font-size: 14px; }
 .face.sm { width: 22px; height: 22px; font-size: 9px; }
+.face.petface { background: var(--track); font-size: 13px; }
+.paw { font-size: 80%; margin-left: -.2rem; }
 
 /* collapsed */
 .prompt { display: flex; gap: .65rem; align-items: center; }
@@ -52,6 +54,32 @@
 .progress { position: absolute; left: 0; right: 0; bottom: 0; height: 2rem; background: rgba(0, 0, 0, .55); }
 .progress span { position: absolute; inset: 0 auto 0 0; background: var(--link-color); opacity: .75; transition: width .2s; }
 .progress em { position: relative; color: #fff; font-style: normal; font-size: 85%; line-height: 2rem; padding-left: .7rem; }
+
+/* several photos: a grid of tiles, each with its own caption */
+.gridhead { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; flex-wrap: wrap; margin-bottom: .5rem; }
+.muted { color: var(--muted); }
+.small { font-size: 86%; }
+.grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: .6rem; }
+.ptile { display: grid; gap: .3rem; align-content: start; min-width: 0; }
+.thumb { position: relative; aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: var(--track); }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ptile:first-child .thumb { box-shadow: 0 0 0 2px var(--link-color); }
+.composer .tilex { position: absolute; top: .3rem; right: .3rem; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 50%;
+	background: rgba(0, 0, 0, .6); color: #fff; }
+.tilex:hover { background: rgba(0, 0, 0, .8); }
+.tilex svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.composer .tilecap { width: 100%; padding: .3rem .5rem; font-size: 85%; border: 1px solid var(--line); border-radius: 8px; background: var(--field-color); }
+.addtile { position: relative; aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .1rem; margin: 0;
+	border: 1.5px dashed var(--line-color); border-radius: 10px; cursor: pointer; color: var(--muted); font-weight: 600; font-size: 88%; background: var(--field-color); }
+.addtile span { font-size: 1.8rem; line-height: 1; font-weight: 400; }
+.addtile:hover, .addtile.dragging { border-color: var(--link-color); color: var(--ink); }
+.addtile input, .more input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.addtile:focus-within, .more:focus-within { outline: 3px solid var(--focus-color); outline-offset: 2px; }
+.more { position: relative; display: block; margin: .5rem 0 0; padding: .45rem .8rem; border: 1.5px dashed var(--line-color); border-radius: 10px; cursor: pointer;
+	text-align: center; font-weight: 600; font-size: 92%; color: var(--ink); background: var(--field-color); }
+.more:hover, .more.dragging { border-color: var(--link-color); }
+.progress.small { height: 1.4rem; }
+.progress.small em { line-height: 1.4rem; font-size: 75%; padding-left: .45rem; }
 
 /* when & who */
 .details { margin-top: .9rem; border-top: 1px solid var(--line); }

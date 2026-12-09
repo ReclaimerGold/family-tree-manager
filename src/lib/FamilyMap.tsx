@@ -3,14 +3,16 @@
  *
  * The view (tx, ty, scale) lives in a ref and is drawn at most once per animation frame while dragging or zooming;
  * the person cards are memoised, so panning only re-renders the cards that come into (or leave) view.
- * Styles are global (app.css: .map, .vp, .pcard, .glabel, .mapctl…).
+ * Styles are global (app.css: .map, .vp, .pcard, .petb, .glabel, .mapctl…).
  */
 import { memo, useEffect, useImperativeHandle, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent, type Ref } from 'react';
 import { flushSync } from 'react-dom';
+import { Link } from 'react-router';
 import { cx } from './css.ts';
-import { useClientSize, useIsoLayoutEffect } from './hooks.ts';
+import { useClientSize, useIsoLayoutEffect, useStoredState } from './hooks.ts';
 import type { Edge } from './kinship.ts';
 import { lifespan, nameParts } from './people-format.ts';
+import { isGone, kindText, petLabel, petYears, speciesIcon, type PetSummary } from './pets.ts';
 import { BOX_H, BOX_W, type Box, type Group, type Layout, type Line } from './tree-layout.ts';
 
 /** People and links to light up: a selected person's family, or the path between two relatives. */
@@ -49,6 +51,8 @@ interface Props {
 	me?: number | null;
 	/** Memories per person, shown as a small badge. */
 	counts?: Record<number, number>;
+	/** Each owner's pets, drawn as small bubbles on the edge of the owner's card (with a switch to hide them). */
+	pets?: Record<number, PetSummary[]>;
 	/** Extra words for screen readers, e.g. "your grandfather". */
 	describe?: (id: number) => string;
 	/** Arrow keys on a person move to a relative. */
@@ -71,6 +75,9 @@ const MAX = 2.5;
 const PAD = { top: 110, bottom: 70, x: 60 };
 const dyPad = (PAD.top - PAD.bottom) / 2;
 const NO_COUNTS: Record<number, number> = {};
+const NO_PETS: Record<number, PetSummary[]> = {};
+/** Bubbles shown per card before "+N". */
+const PET_BUBBLES = 3;
 
 const nameSize = (n: string) => (n.length > 44 ? 'xl' : n.length > 34 ? 'l' : '');
 const d = (l: Line) => 'M' + l.pts.map((p) => p.join(' ')).join('L');
@@ -84,6 +91,7 @@ export default function FamilyMap(props: Props) {
 		emphasis = null,
 		me = null,
 		counts = NO_COUNTS,
+		pets = NO_PETS,
 		describe,
 		family = null,
 		placeholder = false
@@ -455,7 +463,7 @@ export default function FamilyMap(props: Props) {
 			moved.current = false;
 			return;
 		}
-		if (!(e.target as Element).closest('.pcard, .glabel, .mapctl')) setSelected(null);
+		if (!(e.target as Element).closest('.pcard, .glabel, .mapctl, .petb')) setSelected(null);
 	}
 
 	function onkeydown(e: KeyboardEvent<HTMLDivElement>) {
@@ -563,6 +571,52 @@ export default function FamilyMap(props: Props) {
 		[visible, selected, emphasis, me, familyId, counts, describe, placeholder, handlers]
 	);
 
+	// pets beside their owners: off for good if the viewer switched them off
+	const [petsShown, setPetsShown] = useStoredState<'on' | 'off'>('ft-map-pets', 'on');
+	const hasPets = useMemo(() => Object.keys(pets).length > 0, [pets]);
+	const bubbles = useMemo(
+		() =>
+			petsShown === 'off' || placeholder
+				? null
+				: visible
+						.filter((b) => b.role !== 'ghost' && pets[b.person.id]?.length)
+						.map((b) => {
+							const list = pets[b.person.id];
+							const extra = list.length - PET_BUBBLES;
+							const owner = nameParts(b.person).given.split(' ')[0] || 'their';
+							return (
+								<div key={`pets-${b.key}`} className="petbubs" style={{ transform: `translate(${b.x + 10}px, ${b.y + BOX_H - 11}px)` }}>
+									{list.slice(0, extra > 0 ? PET_BUBBLES - 1 : PET_BUBBLES).map((pet) => (
+										<Link
+											key={pet.id}
+											className={cx('petb', { gone: isGone(pet) })}
+											to={`/pets/${pet.id}`}
+											title={`${petLabel(pet)} · ${kindText(pet)}${petYears(pet) ? ` · ${petYears(pet)}` : ''}`}
+											aria-label={`${pet.name}, ${owner}’s ${kindText(pet).toLowerCase()}${isGone(pet) ? ', crossed the Rainbow Bridge' : ''}`}
+											draggable={false}
+											onClick={(e) => moved.current && e.preventDefault()}
+										>
+											{pet.photo ? <img src={pet.photo} alt="" loading="lazy" draggable={false} /> : <span aria-hidden="true">{speciesIcon(pet.species)}</span>}
+										</Link>
+									))}
+									{extra > 0 && (
+										<Link
+											className="petb more"
+											to={`/people/${b.person.id}#pets-h`}
+											title={`${list.length} pets`}
+											aria-label={`All ${list.length} of ${owner}’s pets`}
+											draggable={false}
+											onClick={(e) => moved.current && e.preventDefault()}
+										>
+											{`+${extra + 1}`}
+										</Link>
+									)}
+								</div>
+							);
+						}),
+		[visible, pets, petsShown, placeholder]
+	);
+
 	// Branch labels: readable when zoomed out, gone when the names themselves are readable.
 	const labels: (Group & { sx: number; sy: number; sw: number })[] = [];
 	if (view === 'whole' && !placeholder && scale < 0.52 && layout.groups.length >= 2) {
@@ -627,6 +681,7 @@ export default function FamilyMap(props: Props) {
 					)}
 				</svg>
 				{cards}
+				{bubbles}
 			</div>
 
 			{labels.map((g) => (
@@ -678,6 +733,24 @@ export default function FamilyMap(props: Props) {
 							<path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" />
 						</svg>
 					</button>
+					{hasPets && (
+						<button
+							type="button"
+							className={cx('petsw', { on: petsShown === 'on' })}
+							onClick={() => setPetsShown(petsShown === 'on' ? 'off' : 'on')}
+							aria-pressed={petsShown === 'on'}
+							aria-label="Show pets"
+							title={petsShown === 'on' ? 'Hide pets' : 'Show pets'}
+						>
+							<svg viewBox="0 0 24 24" width="17" height="17">
+								<ellipse cx="5.5" cy="10" rx="1.9" ry="2.4" />
+								<ellipse cx="9.4" cy="5.6" rx="1.9" ry="2.5" />
+								<ellipse cx="14.6" cy="5.6" rx="1.9" ry="2.5" />
+								<ellipse cx="18.5" cy="10" rx="1.9" ry="2.4" />
+								<path d="M12 11.5c-2.6 0-5.5 3.6-5.5 6.2 0 1.6 1.2 2.5 2.7 2.5 1.2 0 1.8-.6 2.8-.6s1.6.6 2.8.6c1.5 0 2.7-.9 2.7-2.5 0-2.6-2.9-6.2-5.5-6.2z" />
+							</svg>
+						</button>
+					)}
 					{me != null && meBox ? (
 						<button type="button" onClick={() => (reveal(me), draw())} aria-label="Find me" title="Find me">
 							<svg viewBox="0 0 16 16" width="16" height="16">

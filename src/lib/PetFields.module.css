@@ -1,0 +1,48 @@
+.fs { border: 0; margin: 0 0 1.1rem; padding: 0; min-width: 0; }
+.fs legend { font-size: 78%; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding: 0; margin-bottom: .1rem; }
+.fgrid { display: grid; gap: 0 .9rem; }
+.fgrid.two { grid-template-columns: 1fr 1fr; align-items: start; }
+.label { display: block; font-weight: bold; font-size: 93%; margin: .75rem 0 .3rem; }
+.hint { margin: .3rem 0 0; color: var(--muted); font-size: 88%; }
+.hint.top { margin: .2rem 0 .6rem; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* kind of animal: a row of chips */
+.species { display: flex; flex-wrap: wrap; gap: .35rem; }
+.chip { margin: 0; font-weight: 500; font-size: 95%; cursor: pointer; }
+.chip input { position: absolute; opacity: 0; pointer-events: none; }
+.chip > span { display: inline-flex; align-items: center; gap: .35rem; padding: .3rem .8rem .3rem .55rem; border: 1px solid var(--line-color); border-radius: 99px;
+	background: var(--field-color); }
+.chip:hover > span { background: var(--button-hover); }
+.chip input:checked + span { background: var(--person-box-color); color: var(--body-color); border-color: transparent; font-weight: 700; }
+.chip input:focus-visible + span { outline: 2px solid var(--link-color); outline-offset: 1px; }
+.icon { font-size: 1.1rem; line-height: 1; }
+.other { max-width: 24rem; }
+
+.seg { display: inline-flex; border: 1px solid var(--line-color); border-radius: 99px; padding: 3px; gap: 3px; background: var(--field-color); }
+.segopt { margin: 0; font-weight: 500; font-size: 100%; cursor: pointer; }
+.segopt input { position: absolute; opacity: 0; pointer-events: none; }
+.segopt span { display: block; padding: .25rem .95rem; border-radius: 99px; }
+.segopt:hover span { background: var(--button-hover); }
+.segopt input:checked + span { background: var(--person-box-color); color: var(--body-color); font-weight: 700; }
+.segopt input:focus-visible + span { outline: 2px solid var(--link-color); outline-offset: 1px; }
+.check { margin-top: .9rem; }
+
+/* owners, with their years */
+.owners { list-style: none; margin: 0 0 .6rem; padding: 0; display: grid; gap: .4rem; }
+.owner { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; padding: .45rem .6rem; border: 1px solid var(--line); border-radius: 12px; background: var(--field-color); }
+.who { display: flex; align-items: center; gap: .5rem; flex: 1 1 12rem; min-width: 0; }
+.face { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; overflow: hidden; font-size: 11px; font-weight: 700;
+	color: var(--body-color); background: var(--person-box-color); }
+.face.sex-M { background: #6b8fc7; }
+.face.sex-F { background: #d18aa5; }
+.face img { width: 100%; height: 100%; object-fit: cover; }
+.wname { display: flex; flex-direction: column; min-width: 0; font-weight: 600; }
+.wname small { font-weight: 400; color: var(--muted); }
+.years { display: inline-flex; align-items: center; gap: .3rem; color: var(--muted); }
+.owner .years input { width: 4.6rem; text-align: center; padding: .3rem .4rem; }
+.addowner { max-width: 24rem; }
+
+@media (max-width: 600px) {
+	.fgrid.two { grid-template-columns: 1fr; }
+}

@@ -31,6 +31,8 @@
 .pchip { padding: .15rem .55rem; font-size: 88%; border-radius: 99px; border-left: 4px solid var(--person-box-faded-color); }
 .pchip.sex-M { border-left-color: #6b8fc7; }
 .pchip.sex-F { border-left-color: #d18aa5; }
+.pchip.petchip { display: inline-flex; gap: .25rem; align-items: center; border-left-width: 1px; border: 1px solid var(--line-color); background: var(--button-color); color: var(--ink); }
+.pchip.petchip:hover { background: var(--button-hover); text-decoration: none; }
 .pmem { border-top: 1px solid var(--line); padding-top: .6rem; margin-bottom: .7rem; }
 .memprev { list-style: none; margin: .4rem 0; padding: 0; display: grid; gap: .35rem; }
 .memprev a { display: flex; gap: .55rem; align-items: center; color: var(--ink); text-decoration: none; padding: .2rem; border-radius: 8px; }

@@ -19,7 +19,9 @@ the whole thing slowly turns into something worth keeping.
 - **Profiles that feel like people.** Profile pictures, life events, nicknames, hair and eye color, couple status
   (married, engaged, divorced…), and every relationship worded the way you'd actually say it.
 - **Memories.** Stories, photos and videos, tagged to the people they're about, dated as loosely or as exactly as you
-  remember them.
+  remember them. Up to 20 photos in one memory, each with its own caption.
+- **Pets.** The dog you grew up with counts. Pets get their own pages, their own memories, a spot on their owners'
+  profiles and on the map, and who had them when. The ones who've crossed the Rainbow Bridge get a little 🌈.
 - **Print or save as PDF.** One person, a family, a whole branch, or everyone: cover page, chart, directory, profiles
   and memories, laid out for paper.
 - **Adoption, step-parents, fostering and guardians** done properly, not bolted on.

@@ -273,6 +273,18 @@ body:has(main.full) { overflow: hidden; }
 .stepper { display: inline-flex; align-items: center; gap: .3rem; }
 .stepper button { width: 1.7rem; height: 1.7rem; padding: 0; border-radius: 50%; line-height: 1; }
 .stepper output { min-width: 1.2rem; text-align: center; font-weight: bold; }
+/* pets: small bubbles on the bottom edge of their owner's card */
+.petbubs { position: absolute; left: 0; top: 0; display: flex; gap: 3px; z-index: 1; pointer-events: none; }
+.petb { pointer-events: auto; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; overflow: hidden; font-size: 12px; line-height: 1;
+	background: var(--card); box-shadow: 0 0 0 1.5px var(--card), 0 0 0 2.5px var(--line-color), 0 2px 4px var(--person-box-shadow-1); color: var(--ink);
+	transition: transform .12s; }
+.petb:hover, .petb:focus-visible { transform: scale(1.25); text-decoration: none; z-index: 2; }
+.petb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.petb.gone img, .petb.gone span { opacity: .75; }
+.petb.more { font-size: 9.5px; font-weight: 700; color: var(--muted); }
+.map.z2 .petbubs, .map.z3 .petbubs { display: none; }
+.mapctl .petsw { color: var(--muted); }
+.mapctl .petsw.on { color: var(--link-color); }
 .mapctl { position: absolute; top: .9rem; right: .9rem; z-index: 5; display: flex; flex-direction: column; gap: .35rem; }
 .mapctl button { width: 2.3rem; height: 2.3rem; padding: 0; border-radius: 10px; display: grid; place-items: center; box-shadow: 0 2px 6px var(--person-box-shadow-1); }
 .mapctl svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -340,6 +352,9 @@ details.add > form { margin-top: .5rem; }
 .avatar.sex-M { background: #6b8fc7; }
 .avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
 .avatar.sex-F { background: #d18aa5; }
+/* a pet without a picture shows its animal on a soft background */
+.avatar.pet { background: color-mix(in srgb, var(--ink) 9%, var(--card)); font-size: 1.45em; font-weight: 400; letter-spacing: 0; }
+.avatar.sm.pet { font-size: 15px; }
 .tile.dead .avatar { opacity: .7; }
 .tilebody { min-width: 0; flex: 1; }
 .tilebody .name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; overflow-wrap: anywhere;

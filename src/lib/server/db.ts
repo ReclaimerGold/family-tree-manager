@@ -170,6 +170,55 @@ const MIGRATIONS: string[] = [
 	ALTER TABLE memories ADD COLUMN happened_mode TEXT NOT NULL DEFAULT 'text' CHECK (happened_mode IN ('date','exact','text'));
 	ALTER TABLE memories ADD COLUMN happened_time TEXT NOT NULL DEFAULT '';
 	UPDATE memories SET happened_mode = 'date' WHERE happened <> '' AND date_ok(happened) = 1;
+	`,
+	// 8: pets (with their people, and memories about them), and several photos in one memory, each with a caption.
+	//    A memory's photos move to memory_media; memories.media_id is left empty from now on.
+	`
+	CREATE TABLE pets (
+		id INTEGER PRIMARY KEY,
+		name TEXT NOT NULL,
+		species TEXT NOT NULL DEFAULT 'dog' CHECK (species IN ('dog','cat','horse','bird','rabbit','fish','reptile','small','farm','other')),
+		species_other TEXT NOT NULL DEFAULT '',
+		breed TEXT NOT NULL DEFAULT '',
+		sex TEXT NOT NULL DEFAULT 'U' CHECK (sex IN ('M','F','U')),
+		color TEXT NOT NULL DEFAULT '',
+		bio TEXT NOT NULL DEFAULT '',
+		birth_date TEXT, birth_iso TEXT, birth_year INTEGER,
+		home_date TEXT, home_iso TEXT, home_year INTEGER,
+		death_date TEXT, death_iso TEXT, death_year INTEGER,
+		deceased INTEGER NOT NULL DEFAULT 0,
+		photo_id INTEGER REFERENCES media(id) ON DELETE SET NULL,
+		created_at TEXT NOT NULL DEFAULT (datetime('now')),
+		updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+	);
+	CREATE INDEX pets_name ON pets (name COLLATE NOCASE);
+
+	CREATE TABLE pet_owners (
+		pet_id INTEGER NOT NULL REFERENCES pets(id) ON DELETE CASCADE,
+		person_id INTEGER NOT NULL REFERENCES persons(id) ON DELETE CASCADE,
+		from_year INTEGER,
+		to_year INTEGER,
+		position INTEGER NOT NULL DEFAULT 0,
+		PRIMARY KEY (pet_id, person_id)
+	);
+	CREATE INDEX pet_owners_person ON pet_owners (person_id);
+
+	CREATE TABLE memory_pets (
+		memory_id INTEGER NOT NULL REFERENCES memories(id) ON DELETE CASCADE,
+		pet_id INTEGER NOT NULL REFERENCES pets(id) ON DELETE CASCADE,
+		PRIMARY KEY (memory_id, pet_id)
+	);
+	CREATE INDEX memory_pets_pet ON memory_pets (pet_id, memory_id);
+
+	CREATE TABLE memory_media (
+		memory_id INTEGER NOT NULL REFERENCES memories(id) ON DELETE CASCADE,
+		media_id INTEGER NOT NULL UNIQUE REFERENCES media(id) ON DELETE CASCADE,
+		position INTEGER NOT NULL,
+		caption TEXT NOT NULL DEFAULT '',
+		PRIMARY KEY (memory_id, position)
+	);
+	INSERT INTO memory_media (memory_id, media_id, position) SELECT id, media_id, 0 FROM memories WHERE media_id IS NOT NULL;
+	UPDATE memories SET media_id = NULL;
 	`
 ];
 

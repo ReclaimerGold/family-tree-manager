@@ -53,10 +53,14 @@ export async function action({ request, context }: Route.ActionArgs) {
 			const input = readMemoryInput(fd);
 			// nobody chosen: it's about the person whose page it was shared from
 			const about = num(fd.get('about'));
-			if (!input.people.length && about) input.people = [about];
+			const aboutPet = num(fd.get('about_pet'));
+			if (!input.people.length && !input.pets.length) {
+				if (about) input.people = [about];
+				else if (aboutPet) input.pets = [aboutPet];
+			}
 			return memoryAction(() => {
 				const mid = createMemory(input, user);
-				audit(user.id, 'share-memory', `memory ${mid} (${input.kind}) about ${input.people.join(',')}`);
+				audit(user.id, 'share-memory', `memory ${mid} (${input.kind}) about ${input.people.join(',')}${input.pets.length ? ` pets ${input.pets.join(',')}` : ''}`);
 			});
 		}
 		case 'edit': {
@@ -105,7 +109,12 @@ export default function Memories({ loaderData: data }: Route.ComponentProps) {
 			{canPost && (
 				<div className={c('sharebox card')}>
 					<strong>Share a memory</strong>
-					<PersonPicker label="" placeholder="Who is it about? Start typing a name…" onpick={(p) => navigate(`/people/${p.id}?share=1#memories`)} />
+					<PersonPicker
+						label=""
+						placeholder="Who (or which pet) is it about? Start typing a name…"
+						onpick={(p) => navigate(`/people/${p.id}?share=1#memories`)}
+						onpickPet={(p) => navigate(`/pets/${p.id}?share=1#memories`)}
+					/>
 				</div>
 			)}
 

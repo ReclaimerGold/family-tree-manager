@@ -5,8 +5,10 @@
 import { STATUS_CHOICES, asStatus } from '#lib/couples.ts';
 import { asLink, childWord } from '#lib/links.ts';
 import { fullName, tidyGiven } from '#lib/people-format.ts';
+import { petLabel } from '#lib/pets.ts';
 import { getDb } from './db';
 import { getSummaries } from './people';
+import { getPetSummaries } from './pets';
 
 export type Seg = { t: string; href?: string };
 export interface ActivityEntry {
@@ -36,9 +38,11 @@ export function recentActivity(limit = 300): ActivityEntry[] {
 	const personIds = new Set<number>();
 	const famIds = new Set<number>();
 	const userIds = new Set<number>();
+	const petIds = new Set<number>();
 	for (const r of rows) {
 		for (const m of r.detail.matchAll(/\b(?:person|child|about) (\d+)/g)) personIds.add(+m[1]);
 		for (const m of r.detail.matchAll(/about ([\d,]+)/g)) for (const x of m[1].split(',')) personIds.add(+x);
+		for (const m of r.detail.matchAll(/\bpets? ([\d,]+)/g)) for (const x of m[1].split(',')) petIds.add(+x);
 		for (const m of r.detail.matchAll(/: (\d+) is \w+ child of (\d+)/g)) (personIds.add(+m[1]), personIds.add(+m[2]));
 		const lead = /^(\d+) /.exec(r.detail);
 		if (lead && /-person$/.test(r.action)) personIds.add(+lead[1]);
@@ -54,6 +58,7 @@ export function recentActivity(limit = 300): ActivityEntry[] {
 		}
 	}
 	const people = getSummaries([...personIds]);
+	const pets = getPetSummaries([...petIds]);
 	const users = new Map<number, string>();
 	if (userIds.size) {
 		const q = db.prepare('SELECT given, surname FROM users WHERE id = ?');
@@ -74,6 +79,10 @@ export function recentActivity(limit = 300): ActivityEntry[] {
 		return a && b ? [P(a), { t: ' & ' }, P(b)] : [P(a ?? b)];
 	};
 	const t = (s: string): Seg => ({ t: s });
+	const Pet = (id: number | string | null | undefined, fallback = 'a pet since removed'): Seg => {
+		const p = id == null ? undefined : pets.get(+id);
+		return p ? { t: petLabel(p), href: `/pets/${p.id}` } : { t: fallback };
+	};
 
 	return rows.map((r) => {
 		const d = r.detail;
@@ -141,11 +150,29 @@ export function recentActivity(limit = 300): ActivityEntry[] {
 				kind = 'memory';
 				const verb = { 'share-memory': 'shared', 'edit-memory': 'edited', 'delete-memory': 'deleted' }[r.action];
 				const k = /\((story|photo|video)\)/.exec(d)?.[1];
-				const about = /about ([\d,]+)/.exec(d)?.[1]?.split(',') ?? [];
+				const about: Seg[] = [
+					...(/about ([\d,]+)/.exec(d)?.[1]?.split(',') ?? []).map((id) => P(id)),
+					...(/pets ([\d,]+)/.exec(d)?.[1]?.split(',') ?? []).map((id) => Pet(id))
+				];
 				text = [t(`${verb} ${k ? `a ${k}` : 'a memory'}`)];
-				about.forEach((id, i) => text.push(t(i === 0 ? ' about ' : i === about.length - 1 ? ' and ' : ', '), P(id)));
+				about.forEach((seg, i) => text.push(t(i === 0 ? ' about ' : i === about.length - 1 ? ' and ' : ', '), seg));
 				break;
 			}
+			case 'create-pet':
+				text = [t('added the pet '), Pet(/pet (\d+)/.exec(d)?.[1], d.replace(/^pet \d+ /, ''))];
+				break;
+			case 'update-pet':
+				text = [t('edited the pet '), Pet(/pet (\d+)/.exec(d)?.[1], d.replace(/^pet \d+ /, ''))];
+				break;
+			case 'delete-pet':
+				text = [t(`deleted the pet ${d.replace(/^pet \d+ /, '')}`)];
+				break;
+			case 'set-pet-photo':
+				text = [t('changed the picture of '), Pet(/pet (\d+)/.exec(d)?.[1])];
+				break;
+			case 'remove-pet-photo':
+				text = [t('removed the picture of '), Pet(/pet (\d+)/.exec(d)?.[1])];
+				break;
 			case 'import':
 				text = [t(/^Merged /.test(d) ? `merged a file into the tree: ${d.replace(/^Merged /, '')}` : `imported ${d}`)];
 				break;

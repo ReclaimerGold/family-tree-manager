@@ -1,0 +1,4 @@
+.kicker { margin: 0 0 .1rem; color: var(--muted); font-weight: 600; font-size: 92%; }
+.rainbow { display: inline-flex; align-items: center; gap: .4rem; margin: 0; padding: .25rem .8rem; border-radius: 99px; font-weight: 600; font-size: 93%;
+	background: linear-gradient(90deg, color-mix(in srgb, #e57373 14%, transparent), color-mix(in srgb, #ffd54f 16%, transparent), color-mix(in srgb, #81c784 14%, transparent),
+		color-mix(in srgb, #64b5f6 14%, transparent), color-mix(in srgb, #ba68c8 14%, transparent)); }
