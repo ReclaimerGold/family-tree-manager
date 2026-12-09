@@ -9,6 +9,8 @@ Import a GEDCOM (`.ged`) file from whatever you've been using, then browse it as
 relatives sign up with their name and date of birth. They find themselves in the tree, add photos and stories, and
 the whole thing slowly turns into something worth keeping.
 
+![The whole tree as one map you can pan and zoom](docs/screenshots/tree.png)
+
 **Stack:** React 19 + React Router 8 · SQLite (better-sqlite3) · Node 22 · Docker + Caddy (automatic HTTPS).
 
 ## What's in it
@@ -26,6 +28,31 @@ the whole thing slowly turns into something worth keeping.
 - **A "How it works" tour** in the header, with chapters and a bit of quiet piano, so nobody has to ask you how to
   use it.
 - **GEDCOM in and out.** Merge files without wrecking what's there, and download everything as `/export.ged` any time.
+
+## Screenshots
+
+The people in these screenshots are made up. Import [`docs/screenshots/sample-family.ged`](docs/screenshots/sample-family.ged)
+to try the app with the same family.
+
+**A profile:** life events, every relationship in words, a divorce, a remarriage and an adopted son.
+
+![Lars Halvorsen's profile with his life timeline and family](docs/screenshots/profile.png)
+
+**Everyone, with how they're related to you**, and filters for the living, the deceased, under-18s and dates to check.
+
+![The people list, each card labelled with how that person is related to you](docs/screenshots/people.png)
+
+**Memories:** stories, photos and videos, each tagged to the people it's about.
+
+![Stories shared about members of the family](docs/screenshots/memories.png)
+
+**Print or save as PDF:** pick a person and how much of the family, and the preview shows the pages.
+
+![The print page with its options and the cover page preview](docs/screenshots/print.png)
+
+**On a phone:**
+
+<img src="docs/screenshots/mobile-profile.png" width="320" alt="Astrid Nordby's profile on a phone, with the bottom navigation bar">
 
 ## Who can do what
 

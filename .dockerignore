@@ -11,6 +11,9 @@ coverage
 test-results
 playwright-report
 
+# README screenshots and their sample data
+docs
+
 # Local data and secrets never enter the image
 data
 *.db

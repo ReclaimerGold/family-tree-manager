@@ -1,0 +1,380 @@
+0 HEAD
+1 SOUR SAMPLE
+1 GEDC
+2 VERS 5.5.1
+2 FORM LINEAGE-LINKED
+1 CHAR UTF-8
+0 @I1@ INDI
+1 NAME Olaf /Nordby/
+2 GIVN Olaf
+2 SURN Nordby
+1 SEX M
+1 BIRT
+2 DATE 12 MAR 1898
+2 PLAC Bergen, Norway
+1 DEAT
+2 DATE 4 NOV 1971
+2 PLAC Duluth, Minnesota, USA
+1 OCCU Fisherman
+1 FAMS @F1@
+0 @I2@ INDI
+1 NAME Ingrid /Lunde/
+2 GIVN Ingrid
+2 SURN Lunde
+1 SEX F
+1 BIRT
+2 DATE 2 JUN 1902
+2 PLAC Voss, Norway
+1 DEAT
+2 DATE 19 JAN 1988
+2 PLAC Duluth, Minnesota, USA
+1 OCCU Seamstress
+1 FAMS @F1@
+0 @I3@ INDI
+1 NAME Astrid /Nordby/
+2 GIVN Astrid
+2 SURN Nordby
+1 SEX F
+1 BIRT
+2 DATE 8 AUG 1925
+2 PLAC Duluth, Minnesota, USA
+1 DEAT
+2 DATE 30 SEP 2010
+2 PLAC Minneapolis, Minnesota, USA
+1 OCCU Schoolteacher
+1 FAMC @F1@
+1 FAMS @F2@
+0 @I4@ INDI
+1 NAME Erik /Nordby/
+2 GIVN Erik
+2 SURN Nordby
+1 SEX M
+1 BIRT
+2 DATE 21 FEB 1928
+2 PLAC Duluth, Minnesota, USA
+1 DEAT
+2 DATE 11 JUL 1999
+2 PLAC Duluth, Minnesota, USA
+1 OCCU Boat builder
+1 FAMC @F1@
+1 FAMS @F3@
+0 @I5@ INDI
+1 NAME Henrik /Halvorsen/
+2 GIVN Henrik
+2 SURN Halvorsen
+1 SEX M
+1 BIRT
+2 DATE 17 OCT 1922
+2 PLAC Stavanger, Norway
+1 DEAT
+2 DATE 3 MAY 1995
+2 PLAC Minneapolis, Minnesota, USA
+1 OCCU Carpenter
+1 FAMS @F2@
+0 @I6@ INDI
+1 NAME Liv /Berg/
+2 GIVN Liv
+2 SURN Berg
+1 SEX F
+1 BIRT
+2 DATE 5 DEC 1930
+2 PLAC Duluth, Minnesota, USA
+1 DEAT
+2 DATE 22 APR 2014
+2 PLAC Duluth, Minnesota, USA
+1 OCCU Nurse
+1 FAMS @F3@
+0 @I7@ INDI
+1 NAME Margit /Halvorsen/
+2 GIVN Margit
+2 SURN Halvorsen
+1 SEX F
+1 BIRT
+2 DATE 14 JAN 1949
+2 PLAC Minneapolis, Minnesota, USA
+1 OCCU Librarian
+1 FAMC @F2@
+1 FAMS @F9@
+0 @I8@ INDI
+1 NAME Lars /Halvorsen/
+2 GIVN Lars
+2 SURN Halvorsen
+2 NICK Lasse
+1 SEX M
+1 BIRT
+2 DATE 29 JUL 1952
+2 PLAC Minneapolis, Minnesota, USA
+1 DEAT
+2 DATE 6 FEB 2019
+2 PLAC St. Paul, Minnesota, USA
+1 OCCU Electrician
+1 FAMC @F2@
+1 FAMS @F4@
+1 FAMS @F5@
+0 @I9@ INDI
+1 NAME Sigrid /Halvorsen/
+2 GIVN Sigrid
+2 SURN Halvorsen
+1 SEX F
+1 BIRT
+2 DATE 3 APR 1955
+2 PLAC Minneapolis, Minnesota, USA
+1 OCCU Veterinarian
+1 FAMC @F2@
+0 @I10@ INDI
+1 NAME Olaf /Nordby/
+2 GIVN Olaf
+2 SURN Nordby
+2 NICK Ole
+1 SEX M
+1 BIRT
+2 DATE 9 SEP 1956
+2 PLAC Duluth, Minnesota, USA
+1 OCCU Harbor pilot
+1 FAMC @F3@
+1 FAMS @F10@
+0 @I11@ INDI
+1 NAME Karen /Vance/
+2 GIVN Karen
+2 SURN Vance
+1 SEX F
+1 BIRT
+2 DATE 20 NOV 1954
+2 PLAC Madison, Wisconsin, USA
+1 OCCU Accountant
+1 FAMC @F7@
+1 FAMS @F4@
+0 @I12@ INDI
+1 NAME Beth /Moreno/
+2 GIVN Beth
+2 SURN Moreno
+1 SEX F
+1 BIRT
+2 DATE 11 MAR 1960
+2 PLAC Santa Fe, New Mexico, USA
+1 OCCU Potter
+1 FAMS @F5@
+0 @I13@ INDI
+1 NAME Anna /Halvorsen/
+2 GIVN Anna
+2 SURN Halvorsen
+1 SEX F
+1 BIRT
+2 DATE 2 MAY 1980
+2 PLAC St. Paul, Minnesota, USA
+1 OCCU Architect
+1 FAMC @F4@
+1 FAMS @F6@
+0 @I14@ INDI
+1 NAME Thomas /Halvorsen/
+2 GIVN Thomas
+2 SURN Halvorsen
+2 NICK Tom
+1 SEX M
+1 BIRT
+2 DATE 18 AUG 1983
+2 PLAC St. Paul, Minnesota, USA
+1 OCCU Chef
+1 FAMC @F4@
+0 @I15@ INDI
+1 NAME Jonah /Halvorsen/
+2 GIVN Jonah
+2 SURN Halvorsen
+1 SEX M
+1 BIRT
+2 DATE 7 JAN 1991
+2 PLAC Albuquerque, New Mexico, USA
+1 OCCU Park ranger
+1 FAMC @F5@
+2 PEDI adopted
+0 @I16@ INDI
+1 NAME David /Okafor/
+2 GIVN David
+2 SURN Okafor
+1 SEX M
+1 BIRT
+2 DATE 25 OCT 1979
+2 PLAC Chicago, Illinois, USA
+1 OCCU Pediatrician
+1 FAMS @F6@
+0 @I17@ INDI
+1 NAME Maya /Okafor/
+2 GIVN Maya
+2 SURN Okafor
+1 SEX F
+1 BIRT
+2 DATE 14 FEB 2010
+2 PLAC Minneapolis, Minnesota, USA
+1 FAMC @F6@
+0 @I18@ INDI
+1 NAME Leo /Okafor/
+2 GIVN Leo
+2 SURN Okafor
+1 SEX M
+1 BIRT
+2 DATE 30 JUN 2014
+2 PLAC Minneapolis, Minnesota, USA
+1 FAMC @F6@
+0 @I19@ INDI
+1 NAME Walter /Vance/
+2 GIVN Walter
+2 SURN Vance
+1 SEX M
+1 BIRT
+2 DATE 1 JAN 1925
+2 PLAC Madison, Wisconsin, USA
+1 DEAT
+2 DATE 15 AUG 2001
+2 PLAC Madison, Wisconsin, USA
+1 OCCU Machinist
+1 FAMS @F7@
+0 @I20@ INDI
+1 NAME Ruth /Carlisle/
+2 GIVN Ruth
+2 SURN Carlisle
+1 SEX F
+1 BIRT
+2 DATE 22 SEP 1928
+2 PLAC Green Bay, Wisconsin, USA
+1 DEAT
+2 DATE 2 MAR 2016
+2 PLAC Madison, Wisconsin, USA
+1 OCCU Bookkeeper
+1 FAMS @F7@
+0 @I21@ INDI
+1 NAME Daniel /Vance/
+2 GIVN Daniel
+2 SURN Vance
+2 NICK Danny
+1 SEX M
+1 BIRT
+2 DATE 12 JUL 1957
+2 PLAC Madison, Wisconsin, USA
+1 OCCU High school coach
+1 FAMC @F7@
+1 FAMS @F8@
+0 @I22@ INDI
+1 NAME Priya /Shah/
+2 GIVN Priya
+2 SURN Shah
+1 SEX F
+1 BIRT
+2 DATE 4 DEC 1960
+2 PLAC Edison, New Jersey, USA
+1 OCCU Pharmacist
+1 FAMS @F8@
+0 @I23@ INDI
+1 NAME Ella /Vance/
+2 GIVN Ella
+2 SURN Vance
+1 SEX F
+1 BIRT
+2 DATE 19 MAY 1988
+2 PLAC Madison, Wisconsin, USA
+1 OCCU Software engineer
+1 FAMC @F8@
+0 @I24@ INDI
+1 NAME Peter /Dahl/
+2 GIVN Peter
+2 SURN Dahl
+1 SEX M
+1 BIRT
+2 DATE 6 JUN 1946
+2 PLAC Fargo, North Dakota, USA
+1 OCCU Pastor
+1 FAMS @F9@
+0 @I25@ INDI
+1 NAME Kristin /Dahl/
+2 GIVN Kristin
+2 SURN Dahl
+1 SEX F
+1 BIRT
+2 DATE 27 MAR 1975
+2 PLAC Fargo, North Dakota, USA
+1 OCCU Photographer
+1 FAMC @F9@
+0 @I26@ INDI
+1 NAME Nora /Nordby/
+2 GIVN Nora
+2 SURN Nordby
+1 SEX F
+1 BIRT
+2 DATE 12 OCT 1984
+2 PLAC Duluth, Minnesota, USA
+1 OCCU Marine biologist
+1 FAMC @F10@
+0 @F1@ FAM
+1 HUSB @I1@
+1 WIFE @I2@
+1 CHIL @I3@
+1 CHIL @I4@
+1 MARR
+2 DATE 14 JUN 1924
+2 PLAC Duluth, Minnesota, USA
+0 @F2@ FAM
+1 HUSB @I5@
+1 WIFE @I3@
+1 CHIL @I7@
+1 CHIL @I8@
+1 CHIL @I9@
+1 MARR
+2 DATE 20 SEP 1947
+2 PLAC Minneapolis, Minnesota, USA
+0 @F3@ FAM
+1 HUSB @I4@
+1 WIFE @I6@
+1 CHIL @I10@
+1 MARR
+2 DATE 2 JUL 1954
+2 PLAC Duluth, Minnesota, USA
+0 @F4@ FAM
+1 HUSB @I8@
+1 WIFE @I11@
+1 CHIL @I13@
+1 CHIL @I14@
+1 MARR
+2 DATE 10 JUN 1978
+2 PLAC St. Paul, Minnesota, USA
+1 DIV
+2 DATE 1990
+0 @F5@ FAM
+1 HUSB @I8@
+1 WIFE @I12@
+1 CHIL @I15@
+1 MARR
+2 DATE 4 SEP 1993
+2 PLAC Santa Fe, New Mexico, USA
+0 @F6@ FAM
+1 HUSB @I16@
+1 WIFE @I13@
+1 CHIL @I17@
+1 CHIL @I18@
+1 MARR
+2 DATE 21 JUN 2008
+2 PLAC Minneapolis, Minnesota, USA
+0 @F7@ FAM
+1 HUSB @I19@
+1 WIFE @I20@
+1 CHIL @I11@
+1 CHIL @I21@
+1 MARR
+2 DATE 5 MAY 1951
+2 PLAC Madison, Wisconsin, USA
+0 @F8@ FAM
+1 HUSB @I21@
+1 WIFE @I22@
+1 CHIL @I23@
+1 MARR
+2 DATE 16 AUG 1986
+2 PLAC Madison, Wisconsin, USA
+0 @F9@ FAM
+1 HUSB @I24@
+1 WIFE @I7@
+1 CHIL @I25@
+1 MARR
+2 DATE 3 OCT 1972
+2 PLAC Fargo, North Dakota, USA
+0 @F10@ FAM
+1 HUSB @I10@
+1 CHIL @I26@
+0 TRLR
