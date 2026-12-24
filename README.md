@@ -214,8 +214,6 @@ No strings attached, which is exactly how family music should be.
 
 ## License
 
-Copyright (C) 2026 [Ferrix Systems](https://ferrix.systems)
-
 Family Tree Manager is free software: you can use it, change it and share it under the terms of the
 [GNU Affero General Public License](LICENSE), version 3 or (at your option) any later version. It comes with no
 warranty.
