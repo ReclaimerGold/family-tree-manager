@@ -1,4 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#0284c7"/>
-  <text x="32" y="32" dy="0.35em" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="26" font-weight="600" fill="#ffffff">FT</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#f1e9de"/>
+  <g fill="none" stroke="#4f4039" stroke-width="4" stroke-linecap="round">
+    <path d="M32 50C32 41 20 45 17 34"/>
+    <path d="M32 50C32 41 44 45 47 34"/>
+  </g>
+  <path d="M26 58C29.3 54 29.3 50 29.3 45V28H34.7V45C34.7 50 34.7 54 38 58Z" fill="#4f4039"/>
+  <g stroke="#f1e9de" stroke-width="2">
+    <circle cx="17" cy="31.5" r="11.5" fill="#6f95cf"/>
+    <circle cx="47" cy="31.5" r="11.5" fill="#d68aa8"/>
+    <circle cx="32" cy="19" r="13.5" fill="#5f9560"/>
+  </g>
 </svg>

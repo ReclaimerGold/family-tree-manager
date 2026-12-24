@@ -633,9 +633,7 @@ export default function HowItWorks({ compact = false }: { compact?: boolean }) {
 								) : (
 									/* ===== end card ===== */
 									<div className={c('end')}>
-										<div className={c('logo a pop')} style={sv({ '--d': '.1s' })}>
-											FT
-										</div>
+										<img className={c('logo a pop')} style={sv({ '--d': '.1s' })} src="/icon.svg" alt="" />
 										<div className={c('endt a up')} style={sv({ '--d': '.4s' })}>
 											Your family’s story, together
 										</div>

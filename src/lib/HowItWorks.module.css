@@ -268,7 +268,7 @@
 
 /* end */
 .film .end { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; }
-.film .logo { width: 84px; height: 84px; border-radius: 20px; display: grid; place-items: center; font-size: 32px; font-weight: 700; background: var(--person-box-color); color: var(--body-color); }
+.film .logo { width: 84px; height: 84px; }
 .film .endt { font-size: 30px; font-weight: 700; }
 .film .ends { color: var(--muted); font-size: 17px; }
 .film .endb { display: flex; gap: 12px; margin-top: 10px; }
