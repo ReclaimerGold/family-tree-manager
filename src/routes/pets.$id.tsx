@@ -108,7 +108,7 @@ export default function PetPage({ loaderData: data }: Route.ComponentProps) {
 
 	return (
 		<>
-			<title>{`${pet.name} · Family Tree`}</title>
+			<title>{`${pet.name} · Family Tree Manager`}</title>
 
 			<div className={c('profile')}>
 				<header className={c('hero card')}>

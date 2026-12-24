@@ -57,7 +57,7 @@ export default function Import({ loaderData: data, actionData }: Route.Component
 	const warnings = form?.summary?.warnings ?? form?.warnings;
 	return (
 		<>
-			<title>Import · Family Tree</title>
+			<title>Import · Family Tree Manager</title>
 			<h1>Import a GEDCOM file</h1>
 			<p className={c('muted')}>
 				Export a <code>.ged</code> file from Ancestry, FamilySearch, MyHeritage, RootsMagic, Family Tree Maker, Gramps, etc.,

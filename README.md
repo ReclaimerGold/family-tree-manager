@@ -2,6 +2,8 @@
 
 # Family Tree Manager
 
+by [Ferrix Systems](https://ferrix.systems)
+
 Your family's tree, on your own server. Nobody's selling it, nobody's mining it, and nobody's charging you a monthly
 fee to look at your own grandma.
 

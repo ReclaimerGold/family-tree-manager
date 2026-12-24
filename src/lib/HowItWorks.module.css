@@ -271,6 +271,7 @@
 .film .logo { width: 84px; height: 84px; }
 .film .endt { font-size: 30px; font-weight: 700; }
 .film .ends { color: var(--muted); font-size: 17px; }
+.film .endcredit { position: absolute; left: 0; right: 0; bottom: 22px; color: var(--muted); font-size: 14px; }
 .film .endb { display: flex; gap: 12px; margin-top: 10px; }
 .film .endb button { cursor: pointer; font-size: 16px; padding: 10px 20px; }
 

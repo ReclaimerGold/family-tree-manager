@@ -75,7 +75,7 @@ export default function People({ loaderData: data }: Route.ComponentProps) {
 
 	return (
 		<>
-			<title>People · Family Tree</title>
+			<title>People · Family Tree Manager</title>
 
 			<div className="row spread" style={{ marginBottom: '.75rem' }}>
 				<h1 style={{ margin: 0 }}>People</h1>

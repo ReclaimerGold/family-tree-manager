@@ -317,7 +317,7 @@ export default function Person({ loaderData: data }: Route.ComponentProps) {
 
 	return (
 		<>
-			<title>{`${fullName(p)} · Family Tree`}</title>
+			<title>{`${fullName(p)} · Family Tree Manager`}</title>
 
 			<div className={c('profile')}>
 				<header className={c('hero card')}>

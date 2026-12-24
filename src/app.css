@@ -81,8 +81,10 @@ main { max-width: 1000px; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
 
 header.top { position: relative; z-index: 20; background: var(--box-color); border-bottom: 1px solid var(--line-color); }
 header.top .inner { max-width: none; margin: 0 auto; padding: .45rem 1rem; display: flex; gap: 1rem; align-items: center; min-height: 48px; }
-header.top .brand { font-weight: bold; font-size: 125%; color: var(--ink); display: flex; gap: .5rem; align-items: center; margin-right: .5rem; }
+header.top .brand { font-weight: bold; font-size: 118%; color: var(--ink); display: flex; gap: .5rem; align-items: center; margin-right: .5rem; }
 header.top .brand:hover { text-decoration: none; }
+header.top .brand .name { line-height: 1.1; white-space: nowrap; }
+header.top .brand small { display: block; margin-top: 1px; font-size: 11px; font-weight: normal; color: var(--muted); }
 header.top .brand img { width: 26px; height: 26px; border-radius: 6px; }
 header.top .mainnav, header.top .spacer { display: flex; gap: .25rem; flex: 1; }
 header.top .mainnav a { color: var(--ink); padding: .3rem .75rem; border-radius: 99px; font-weight: 500; }
@@ -101,6 +103,9 @@ header.top form { margin: 0; }
 .menuhead { padding: .45rem .7rem .55rem; display: flex; flex-direction: column; line-height: 1.3; }
 .menuhead .muted { font-size: 86%; }
 .menulabel { display: block; padding: .35rem .7rem .15rem; font-size: 78%; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.menucredit { margin: 0; padding: .35rem .7rem .4rem; font-size: 86%; color: var(--muted); }
+.menu .menucredit a { display: inline; white-space: nowrap; padding: 0; color: var(--brand); }
+.menu .menucredit a:hover { background: none; text-decoration: underline; }
 .menusep { height: 1px; background: var(--line); margin: .3rem .2rem; }
 @keyframes pop { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 .tabbar { display: none; }
@@ -301,6 +306,14 @@ body:has(main.full) { overflow: hidden; }
 .cta .row { justify-content: center; margin-top: .75rem; }
 .toast-hint { color: var(--muted); font-size: 86%; }
 @keyframes slidein { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
+/* tablets and narrow windows: adding someone is still in the account menu */
+@media (max-width: 900px) {
+	header.top .inner { gap: .5rem; padding: .45rem .6rem; }
+	header.top .brand { margin-right: 0; }
+	header.top .mainnav { gap: 0; }
+	header.top .mainnav a { padding: .3rem .4rem; }
+	header.top .addbtn, header.top .who { display: none; }
+}
 @media (max-width: 640px) {
 	header.top .inner { gap: .5rem; padding: .35rem .5rem .35rem .75rem; }
 	header.top .mainnav, header.top .addbtn { display: none; }

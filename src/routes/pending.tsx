@@ -13,7 +13,7 @@ export function loader({ context }: Route.LoaderArgs) {
 export default function Pending({ loaderData: data }: Route.ComponentProps) {
 	return (
 		<>
-			<title>{`${data.disabled ? 'Account blocked' : 'Almost there'} · Family Tree`}</title>
+			<title>{`${data.disabled ? 'Account blocked' : 'Almost there'} · Family Tree Manager`}</title>
 			{data.disabled ? (
 				<AuthShell title="Your account is blocked">
 					<p>An administrator has turned off this account. If you think that’s a mistake, get in touch with them.</p>

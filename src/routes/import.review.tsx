@@ -285,7 +285,7 @@ export default function Review({ loaderData: data, actionData }: Route.Component
 
 	return (
 		<>
-			<title>Review the merge · Family Tree</title>
+			<title>Review the merge · Family Tree Manager</title>
 			{body}
 		</>
 	);

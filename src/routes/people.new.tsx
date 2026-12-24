@@ -41,7 +41,7 @@ export default function NewPerson({ actionData: form }: Route.ComponentProps) {
 
 	return (
 		<>
-			<title>Add person · Family Tree</title>
+			<title>Add person · Family Tree Manager</title>
 			<div className="formpage">
 				<Link className="back" to="/people">
 					← People

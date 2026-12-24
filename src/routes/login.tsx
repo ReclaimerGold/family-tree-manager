@@ -38,7 +38,7 @@ export default function Login({ actionData: form }: Route.ComponentProps) {
 	const busy = useNavigation().state === 'submitting';
 	return (
 		<>
-			<title>Sign in · Family Tree</title>
+			<title>Sign in · Family Tree Manager</title>
 			<AuthShell title="Welcome back" lead="Sign in to see the family tree and everyone’s stories.">
 				<Form method="post">
 					{form?.error && <div className="error" role="alert">{form.error}</div>}

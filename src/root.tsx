@@ -16,6 +16,7 @@ import {
 	useRouteLoaderData
 } from 'react-router';
 import type { Route } from './+types/root';
+import Credit from './lib/Credit.tsx';
 import HowItWorks from './lib/HowItWorks.tsx';
 import { useClientHeight } from './lib/hooks.ts';
 import { initials } from './lib/people-format.ts';
@@ -227,7 +228,9 @@ function Shell({ children }: { children: ReactNode }) {
 			<header className="top" ref={headerRef}>
 				<div className="inner">
 					<Link className="brand" to="/">
-						<img src="/icon.svg" alt="" /> <span>Family Tree</span>
+						<img src="/icon.svg" alt="" /> <span className="name">
+							Family Tree Manager <small>by Ferrix Systems</small>
+						</span>
 					</Link>
 					{reader ? (
 						<nav className="mainnav" aria-label="Main">
@@ -286,6 +289,10 @@ function Shell({ children }: { children: ReactNode }) {
 										<Form method="post" action="/logout" reloadDocument>
 											<button role="menuitem" className="menuitem">Sign out</button>
 										</Form>
+										<div className="menusep" role="separator"></div>
+										<p className="menucredit">
+											<Credit />
+										</p>
 									</div>
 								)}
 							</div>
@@ -350,7 +357,7 @@ export function ErrorBoundary() {
 	}
 	const body = (
 		<div className="narrow errorpage">
-			<title>{`${status === 404 ? 'Not found' : 'Error'} · Family Tree`}</title>
+			<title>{`${status === 404 ? 'Not found' : 'Error'} · Family Tree Manager`}</title>
 			<h1>{status === 404 ? 'Not found' : status === 403 ? 'Not allowed' : 'Something went wrong'}</h1>
 			<p>{message}</p>
 			<p>

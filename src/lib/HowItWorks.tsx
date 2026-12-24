@@ -640,6 +640,9 @@ export default function HowItWorks({ compact = false }: { compact?: boolean }) {
 										<div className={c('ends a fade')} style={sv({ '--d': '.8s' })}>
 											Explore the tree, open anyone’s page, and share what you remember.
 										</div>
+										<div className={c('endcredit a fade')} style={sv({ '--d': '1.6s' })}>
+											Family Tree Manager by Ferrix Systems
+										</div>
 										<div className={c('endb a fade')} style={sv({ '--d': '1.2s' })}>
 											<button
 												type="button"

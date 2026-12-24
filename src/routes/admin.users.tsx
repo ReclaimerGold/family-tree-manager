@@ -104,7 +104,7 @@ export default function AdminUsers({ loaderData: data }: Route.ComponentProps) {
 
 	return (
 		<>
-			<title>Members · Family Tree</title>
+			<title>Members · Family Tree Manager</title>
 			<div className={c('adminpage')}>
 				<div className={c('row spread')}>
 					<h1 style={{ margin: 0 }}>Members</h1>

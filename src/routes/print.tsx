@@ -164,6 +164,8 @@ const Sheets = memo(function Sheets({ data, charts, me, made }: { data: Data; ch
 						</div>
 						<p className={c('prepared')}>
 							Prepared by {data.preparedBy} on {made}
+							<br />
+							Made with Family Tree Manager by Ferrix Systems
 						</p>
 					</div>
 				</section>
@@ -388,7 +390,7 @@ export default function Print({ loaderData: data }: Route.ComponentProps) {
 
 	return (
 		<>
-			<title>{`${doc.title || 'Print'} · Family Tree`}</title>
+			<title>{`${doc.title || 'Print'} · Family Tree Manager`}</title>
 			<style>{pageCss}</style>
 
 			<div className={c('printpage')}>

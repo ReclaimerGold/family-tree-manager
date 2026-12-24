@@ -418,7 +418,7 @@ export function buildGedcom(
 		}
 	};
 
-	const out: string[] = ['0 HEAD', '1 SOUR FamilyTree', '2 NAME Family Tree', '1 GEDC', '2 VERS 5.5.1', '2 FORM LINEAGE-LINKED', '1 CHAR UTF-8'];
+	const out: string[] = ['0 HEAD', '1 SOUR FamilyTree', '2 NAME Family Tree Manager', '1 GEDC', '2 VERS 5.5.1', '2 FORM LINEAGE-LINKED', '1 CHAR UTF-8'];
 
 	const famsOf = new Map<number, number[]>();
 	const famcOf = new Map<number, number[]>();

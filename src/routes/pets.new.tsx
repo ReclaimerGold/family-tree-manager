@@ -41,7 +41,7 @@ export default function NewPet({ loaderData: data, actionData: form }: Route.Com
 
 	return (
 		<>
-			<title>Add a pet · Family Tree</title>
+			<title>Add a pet · Family Tree Manager</title>
 			<div className="formpage">
 				<Link className="back" to={back.to}>
 					← {back.label}

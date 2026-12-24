@@ -41,7 +41,7 @@ export default function Activity({ loaderData: data }: Route.ComponentProps) {
 
 	return (
 		<>
-			<title>Activity · Family Tree</title>
+			<title>Activity · Family Tree Manager</title>
 			<div className={c('adminpage')}>
 				<Link className={c('back')} to="/admin/users">← Members</Link>
 				<h1>Activity</h1>

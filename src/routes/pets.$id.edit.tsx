@@ -41,7 +41,7 @@ export default function EditPet({ loaderData: data, actionData: form }: Route.Co
 
 	return (
 		<>
-			<title>{`Edit ${pet.name} · Family Tree`}</title>
+			<title>{`Edit ${pet.name} · Family Tree Manager`}</title>
 			<div className="formpage">
 				<Link className="back" to={`/pets/${pet.id}`}>
 					← {pet.name}

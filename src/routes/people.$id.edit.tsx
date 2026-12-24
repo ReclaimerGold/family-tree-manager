@@ -48,7 +48,7 @@ export default function EditPerson({ loaderData: data, actionData: form }: Route
 
 	return (
 		<>
-			<title>{`Edit ${name} · Family Tree`}</title>
+			<title>{`Edit ${name} · Family Tree Manager`}</title>
 			<div className="formpage">
 				<Link className="back" to={`/people/${data.person.id}`}>
 					← {name}

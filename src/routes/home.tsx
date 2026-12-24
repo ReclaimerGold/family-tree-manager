@@ -341,7 +341,7 @@ export default function Home({ loaderData: data }: Route.ComponentProps) {
 		return () => ctl.abort();
 	}, [selected]);
 
-	const title = `${data.focus ? `${fullName(data.focus)} · ` : currentGroup ? `${currentGroup.label} · ` : ''}Family Tree`;
+	const title = `${data.focus ? `${fullName(data.focus)} · ` : currentGroup ? `${currentGroup.label} · ` : ''}Family Tree Manager`;
 
 	const chips = (label: string, ids: number[], tagOf: (id: number) => string = () => ''): ReactNode =>
 		ids.length > 0 && (

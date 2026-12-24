@@ -102,7 +102,7 @@ export default function Memories({ loaderData: data }: Route.ComponentProps) {
 
 	return (
 		<div className={c('wrap')}>
-			<title>Memories · Family Tree</title>
+			<title>Memories · Family Tree Manager</title>
 			<h1>Memories</h1>
 			<p className={c('muted lead')}>Stories, photos and videos shared by the family, newest first.</p>
 

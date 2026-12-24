@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import Credit from './Credit.tsx';
 import { scoped } from './css.ts';
 import styles from './AuthShell.module.css';
 
@@ -24,6 +25,9 @@ export default function AuthShell({ title, lead = '', children }: { title: strin
 					{children}
 				</div>
 			</div>
+			<p className={c('credit')}>
+				<Credit />
+			</p>
 		</div>
 	);
 }

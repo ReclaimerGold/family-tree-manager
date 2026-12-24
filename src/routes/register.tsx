@@ -47,7 +47,7 @@ export default function Register({ actionData: form }: Route.ComponentProps) {
 	const busy = useNavigation().state === 'submitting';
 	return (
 		<>
-			<title>Join · Family Tree</title>
+			<title>Join · Family Tree Manager</title>
 			<AuthShell
 				title="Join the family tree"
 				lead="Use your name and date of birth as the tree has them. If we find you, you’re in straight away; otherwise an administrator will let you in."
