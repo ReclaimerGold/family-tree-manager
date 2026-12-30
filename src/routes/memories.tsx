@@ -2,6 +2,7 @@ import { Link, useNavigate } from 'react-router';
 import { scoped } from '#lib/css.ts';
 import MemoryCard from '#lib/MemoryCard.tsx';
 import PersonPicker from '#lib/PersonPicker.tsx';
+import { PinIcon } from '#lib/PlaceField.tsx';
 import { useUser } from '#lib/user.ts';
 import { getUser } from '#lib/server/context.ts';
 import { audit } from '#lib/server/db.ts';
@@ -103,7 +104,12 @@ export default function Memories({ loaderData: data }: Route.ComponentProps) {
 	return (
 		<div className={c('wrap')}>
 			<title>Memories · Family Tree Manager</title>
-			<h1>Memories</h1>
+			<div className={c('titlerow')}>
+				<h1>Memories</h1>
+				<Link className={c('btn small maplink')} to="/places">
+					<PinIcon size={14} /> Places
+				</Link>
+			</div>
 			<p className={c('muted lead')}>Stories, photos and videos shared by the family, newest first.</p>
 
 			{canPost && (

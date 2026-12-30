@@ -18,6 +18,7 @@ import { factsOf } from '#lib/server/facts.ts';
 import { requireAdmin, requireEditor, requireReader } from '#lib/server/guards.ts';
 import { error, fail, redirect } from '#lib/server/http.ts';
 import { setPersonPhoto } from '#lib/server/media.ts';
+import { placeKey } from '#lib/places.ts';
 import { listMemories, purgeUntaggedMemories, withAuthorRelations } from '#lib/server/memories.ts';
 import {
 	UserError,
@@ -262,6 +263,7 @@ export default function Person({ loaderData: data }: Route.ComponentProps) {
 	const n = nameParts(p);
 	// "?share=1" (from the map) opens the composer straight away.
 	const startOpen: MemoryKind | null = searchParams.get('share') === 'photo' ? 'photo' : searchParams.get('share') ? 'story' : null;
+	const placeCount = new Set(data.memories.filter((m) => m.place.name).map((m) => placeKey(m.place))).size;
 	const counts = data.memories.reduce((cn, m) => ((cn[m.kind] += m.kind === 'photo' ? Math.max(1, m.media.length) : 1), cn), { story: 0, photo: 0, video: 0 });
 	/** How the child is related to partner 1 or 2 of a family. */
 	const linkIn = (f: Fam, child: number, slot: 0 | 1): LinkType => f.rels[child]?.[slot] ?? 'birth';
@@ -663,6 +665,11 @@ export default function Person({ loaderData: data }: Route.ComponentProps) {
 								<span className={c('muted')}>
 									{[mem('story', 'story', 'stories'), mem('photo', 'photo', 'photos'), mem('video', 'video', 'videos')].filter(Boolean).join(' · ')}
 								</span>
+							)}
+							{placeCount > 0 && (
+								<Link className={c('placeslink')} to={`/places?person=${data.summary.id}`}>
+									{placeCount === 1 ? '1 place' : `${placeCount} places`} on the map
+								</Link>
 							)}
 						</div>
 						{canPost ? (

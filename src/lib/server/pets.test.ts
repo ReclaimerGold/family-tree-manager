@@ -1,5 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { kindText, ownerYears, petLabel, petYears, rainbowText, readYear } from '../pets';
+import { NO_PLACE } from '../places';
 import type { SessionUser } from './auth';
 
 let db: typeof import('./db');
@@ -48,6 +49,7 @@ const memoryInput = (over: Partial<import('./memories').MemoryInput> = {}): impo
 	happened: '',
 	happenedMode: 'text',
 	happenedTime: '',
+	place: NO_PLACE,
 	media: [],
 	people: [ann],
 	pets: [],
@@ -266,5 +268,32 @@ describe('memories with several photos, and about pets', () => {
 		expect(media.getMedia(a)).toBeUndefined();
 		pets.deletePet(id);
 		expect(media.getMedia(b)).toBeUndefined();
+	});
+});
+
+describe('where a memory happened', () => {
+	it('reads a place from the form, and saves, edits and lists it', () => {
+		const fd = new FormData();
+		for (const [k, v] of Object.entries({
+			kind: 'story',
+			body: JSON.stringify({ type: 'doc', content: [{ type: 'paragraph', content: [{ type: 'text', text: 'Hay rides' }] }] }),
+			people: String(ann),
+			place_name: '  Grandma’s   farm ',
+			place_address: '12 Mill Rd, Lancaster, PA 17602, USA',
+			place_id: 'ChIJabc-123<script>',
+			place_lat: '40.0379',
+			place_lng: '-76.3055'
+		}))
+			fd.set(k, v);
+		const input = memories.readMemoryInput(fd);
+		expect(input.place).toEqual({ name: 'Grandma’s farm', address: '12 Mill Rd, Lancaster, PA 17602, USA', placeId: 'ChIJabc-123script', lat: 40.0379, lng: -76.3055 });
+		const mid = memories.createMemory(input, user);
+		const saved = () => memories.listMemories(user, { placed: true }).find((m) => m.id === mid)!;
+		expect(saved().place.name).toBe('Grandma’s farm');
+		expect(saved().place.lat).toBeCloseTo(40.0379);
+
+		memories.updateMemory(mid, { ...input, place: NO_PLACE }, user);
+		expect(memories.listMemories(user, { placed: true }).some((m) => m.id === mid)).toBe(false);
+		expect(memories.listMemories(user, { personId: ann }).find((m) => m.id === mid)!.place).toEqual(NO_PLACE);
 	});
 });

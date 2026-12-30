@@ -5,6 +5,8 @@ import MemoryComposer, { isPet, type Subject } from './MemoryComposer.tsx';
 import { whenText, type WhenMode } from './memory-when.ts';
 import { fullName, initials, type PersonSummary } from './people-format.ts';
 import { petLabel, type PetSummary } from './pets.ts';
+import { PinIcon } from './PlaceField.tsx';
+import { addressLine, placeKey, type Place } from './places.ts';
 import type { RichNode } from './richtext.ts';
 import styles from './MemoryCard.module.css';
 
@@ -20,6 +22,7 @@ export interface MemoryCardData {
 	happened: string;
 	happenedMode?: WhenMode;
 	happenedTime?: string;
+	place?: Place;
 	createdAt: string;
 	updatedAt: string;
 	media: { id: number; url: string; kind: 'image' | 'video'; width: number | null; height: number | null; caption: string }[];
@@ -267,14 +270,29 @@ export default function MemoryCard({
 						</div>
 					)}
 
-					{when && (
-						<div className={c('happened')} title="When this happened">
-							<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-								<rect x="2.5" y="3.5" width="11" height="10" rx="2" />
-								<path d="M2.5 6.5h11M5.5 2v3M10.5 2v3" />
-							</svg>
-							<span className={c('sr')}>Happened: </span>
-							{when}
+					{(when || m.place?.name) && (
+						<div className={c('facts')}>
+							{when && (
+								<div className={c('happened')} title="When this happened">
+									<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+										<rect x="2.5" y="3.5" width="11" height="10" rx="2" />
+										<path d="M2.5 6.5h11M5.5 2v3M10.5 2v3" />
+									</svg>
+									<span className={c('sr')}>Happened: </span>
+									{when}
+								</div>
+							)}
+							{m.place?.name && (
+								<Link
+									className={c('happened where')}
+									to={`/places?p=${encodeURIComponent(placeKey(m.place))}`}
+									title={[addressLine(m.place), 'Every memory from here, on the map'].filter(Boolean).join(' · ')}
+								>
+									<PinIcon size={14} />
+									<span className={c('sr')}>Where: </span>
+									<span className={c('wname')}>{m.place.name}</span>
+								</Link>
+							)}
 						</div>
 					)}
 

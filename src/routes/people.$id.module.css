@@ -63,3 +63,4 @@
 	.heroactions .btn { flex: 1 1 auto; }
 	.moment { grid-template-columns: 1fr; gap: 0; }
 }
+.placeslink { margin-left: auto; font-size: 90%; white-space: nowrap; }

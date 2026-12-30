@@ -29,6 +29,7 @@ export default [
 		route('pets/:id', 'routes/pets.$id.tsx'),
 		route('pets/:id/edit', 'routes/pets.$id.edit.tsx'),
 		route('memories', 'routes/memories.tsx'),
+		route('places', 'routes/places.tsx'),
 		route('print', 'routes/print.tsx'),
 		route('import', 'routes/import.tsx'),
 		route('import/review', 'routes/import.review.tsx'),

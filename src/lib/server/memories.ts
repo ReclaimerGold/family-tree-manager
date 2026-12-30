@@ -3,6 +3,7 @@ import { tidyGiven, type PersonSummary } from '#lib/people-format.ts';
 import { cleanDoc, renderDoc, type RichNode } from '#lib/richtext.ts';
 import { asWhenMode, cleanWhen, type When, type WhenMode } from '#lib/memory-when.ts';
 import { MAX_PHOTOS, type PetSummary } from '#lib/pets.ts';
+import { cleanPlace, type Place } from '#lib/places.ts';
 import type { SessionUser } from './auth';
 import { getDb } from './db';
 import { deleteMediaFile, getMedia, mediaUrl } from './media';
@@ -24,6 +25,8 @@ export interface MemoryView {
 	happened: string;
 	happenedMode: WhenMode;
 	happenedTime: string;
+	/** Where it happened (empty name when nobody said). */
+	place: Place;
 	createdAt: string;
 	updatedAt: string;
 	/** The photos (up to 20, in order, the first is the cover) or the one video. Empty for a story. */
@@ -54,6 +57,7 @@ export interface MemoryInput {
 	happened: string;
 	happenedMode: WhenMode;
 	happenedTime: string;
+	place: Place;
 	/** Uploads in order, each with its own caption. On an edit only the captions are used. */
 	media: { id: number; caption: string }[];
 	people: number[];
@@ -80,6 +84,13 @@ export function readMemoryInput(fd: FormData): MemoryInput {
 		happened: text(fd.get('happened'), 100),
 		happenedMode: asWhenMode(fd.get('happened_mode')),
 		happenedTime: text(fd.get('happened_time'), 5),
+		place: cleanPlace({
+			name: fd.get('place_name'),
+			address: fd.get('place_address'),
+			placeId: fd.get('place_id'),
+			lat: fd.get('place_lat'),
+			lng: fd.get('place_lng')
+		}),
 		media: media.slice(0, MAX_PHOTOS + 1),
 		people: ids('people', 30),
 		pets: ids('pets', 30)
@@ -136,8 +147,9 @@ export function createMemory(input: MemoryInput, user: SessionUser): number {
 	return db.transaction(() => {
 		const r = db
 			.prepare(
-				`INSERT INTO memories (kind, title, body, caption, happened, happened_mode, happened_time, author_id, author_name)
-				 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
+				`INSERT INTO memories (kind, title, body, caption, happened, happened_mode, happened_time,
+				                       place_name, place_address, place_id, place_lat, place_lng, author_id, author_name)
+				 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
 			)
 			.run(
 				input.kind,
@@ -147,6 +159,11 @@ export function createMemory(input: MemoryInput, user: SessionUser): number {
 				when.happened,
 				when.mode,
 				when.time,
+				input.place.name,
+				input.place.address,
+				input.place.placeId,
+				input.place.lat,
+				input.place.lng,
 				user.id,
 				`${user.given} ${user.surname}`.trim()
 			);
@@ -177,7 +194,8 @@ export function updateMemory(id: number, input: MemoryInput, user: SessionUser) 
 	const db = getDb();
 	db.transaction(() => {
 		db.prepare(
-			`UPDATE memories SET title = ?, body = ?, caption = ?, happened = ?, happened_mode = ?, happened_time = ?, updated_at = datetime('now') WHERE id = ?`
+			`UPDATE memories SET title = ?, body = ?, caption = ?, happened = ?, happened_mode = ?, happened_time = ?,
+			        place_name = ?, place_address = ?, place_id = ?, place_lat = ?, place_lng = ?, updated_at = datetime('now') WHERE id = ?`
 		).run(
 			input.title,
 			row.kind === 'story' ? JSON.stringify(input.doc) : null,
@@ -185,6 +203,11 @@ export function updateMemory(id: number, input: MemoryInput, user: SessionUser) 
 			when.happened,
 			when.mode,
 			when.time,
+			input.place.name,
+			input.place.address,
+			input.place.placeId,
+			input.place.lat,
+			input.place.lng,
 			id
 		);
 		saveTags(id, input);
@@ -235,6 +258,11 @@ interface Row {
 	happened: string;
 	happened_mode: WhenMode;
 	happened_time: string;
+	place_name: string;
+	place_address: string;
+	place_id: string;
+	place_lat: number | null;
+	place_lng: number | null;
 	created_at: string;
 	updated_at: string;
 	author_id: number | null;
@@ -245,10 +273,13 @@ interface Row {
 	author_photo: string | null;
 }
 
-/** Newest first. `personId` (or `petId`) limits to memories that person (or pet) is tagged in. */
+/**
+ * Newest first. `personId` (or `petId`) limits to memories that person (or pet) is tagged in,
+ * `placed` to memories that say where they happened (up to 1000 of those, for the places map).
+ */
 export function listMemories(
 	viewer: SessionUser,
-	opts: { personId?: number; petId?: number; limit?: number; before?: number; kind?: 'story' | 'photo' | 'video' } = {}
+	opts: { personId?: number; petId?: number; limit?: number; before?: number; kind?: 'story' | 'photo' | 'video'; placed?: boolean } = {}
 ): MemoryView[] {
 	const db = getDb();
 	const where: string[] = [];
@@ -269,9 +300,11 @@ export function listMemories(
 		where.push('m.kind = ?');
 		args.push(opts.kind);
 	}
+	if (opts.placed) where.push("m.place_name <> ''");
 	const rows = db
 		.prepare(
 			`SELECT m.id, m.kind, m.title, m.body, m.caption, m.happened, m.happened_mode, m.happened_time, m.created_at, m.updated_at,
+			        m.place_name, m.place_address, m.place_id, m.place_lat, m.place_lng,
 			        m.author_id, m.author_name, u.given AS author_given, u.surname AS author_surname, u.person_id AS author_person,
 			        (SELECT '/media/' || pm.file FROM persons pp JOIN media pm ON pm.id = pp.photo_id WHERE pp.id = u.person_id) AS author_photo
 			   FROM memories m
@@ -279,7 +312,7 @@ export function listMemories(
 			  ${where.length ? `WHERE ${where.join(' AND ')}` : ''}
 			  ORDER BY m.id DESC LIMIT ?`
 		)
-		.all(...args, Math.min(opts.limit ?? 50, 200)) as Row[];
+		.all(...args, Math.min(opts.limit ?? 50, opts.placed ? 1000 : 200)) as Row[];
 	if (!rows.length) return [];
 
 	const marks = rows.map(() => '?').join(',');
@@ -309,6 +342,7 @@ export function listMemories(
 			happened: r.happened,
 			happenedMode: r.happened_mode,
 			happenedTime: r.happened_time,
+			place: { name: r.place_name, address: r.place_address, placeId: r.place_id, lat: r.place_lat, lng: r.place_lng },
 			createdAt: r.created_at,
 			updatedAt: r.updated_at,
 			media: files

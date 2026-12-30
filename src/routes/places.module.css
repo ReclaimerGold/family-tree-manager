@@ -1,0 +1,45 @@
+.page { display: grid; grid-template-columns: minmax(320px, 420px) 1fr; height: 100%; }
+.side { overflow: auto; padding: 1.1rem 1.1rem 2rem; background: var(--bg); border-right: 1px solid var(--line-color); overscroll-behavior: contain; }
+.mapside { position: relative; min-height: 0; }
+/* no map: the list on its own, like the memories feed */
+.page.nomap { grid-template-columns: 1fr; }
+.nomap .side { border-right: 0; }
+.nomap .side > * { max-width: 680px; margin-left: auto; margin-right: auto; }
+
+.side h1 { margin-bottom: .3rem; overflow-wrap: anywhere; }
+.lead { margin: 0 0 .9rem; }
+.muted { color: var(--muted); }
+.small { font-size: 85%; }
+.filter { margin-bottom: .9rem; }
+.filter :global(input) { border-radius: 10px; }
+
+.plist { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
+.plist button { display: flex; align-items: center; gap: .7rem; width: 100%; padding: .45rem .6rem .45rem .45rem; text-align: left; color: var(--ink);
+	background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 1px 3px var(--person-box-shadow-1); }
+.plist button:hover { background: var(--card); border-color: var(--line-color); box-shadow: 0 3px 10px var(--person-box-shadow-2); }
+.thumb { flex: none; width: 46px; height: 46px; border-radius: 9px; overflow: hidden; display: grid; place-items: center; background: var(--box-color); color: var(--link-color); }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ptext { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.ptext strong, .ptext small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ptext small { color: var(--muted); }
+.pcount { flex: none; min-width: 26px; height: 26px; padding: 0 7px; border-radius: 99px; display: grid; place-items: center; font-weight: 700; font-size: 85%;
+	background: color-mix(in srgb, var(--link-color) 12%, transparent); color: var(--link-color); }
+.empty p { margin: .3rem 0; }
+.setup { margin-top: 1rem; }
+.setup code { font-size: 95%; }
+
+.back { display: inline-block; margin-bottom: .7rem; }
+.phead { display: flex; gap: .7rem; align-items: flex-start; margin-bottom: 1rem; }
+.phead p { margin: 0; }
+.bigpin { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--card); border: 3px solid var(--link-color); color: var(--link-color); margin-top: .1rem; }
+.bigpin svg { color: var(--link-color); }
+.addr { overflow-wrap: anywhere; }
+.feed { display: grid; gap: .9rem; }
+
+/* phones and narrow windows: the map on top, the list under it */
+@media (max-width: 760px) {
+	.page { grid-template-columns: 1fr; grid-template-rows: minmax(200px, 42%) 1fr; }
+	.mapside { order: -1; border-bottom: 1px solid var(--line-color); }
+	.side { border-right: 0; padding: .9rem .8rem 1.5rem; }
+	.page.nomap { grid-template-rows: 1fr; }
+}

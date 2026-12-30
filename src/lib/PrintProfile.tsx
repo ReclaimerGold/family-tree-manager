@@ -198,7 +198,7 @@ export default function PrintProfile({ row, profile, memories = false }: { row: 
 						<article key={m.id} className={c('mem', { hasalbum: m.media.length > 1 })}>
 							{m.title && <h5>{m.title}</h5>}
 							<p className={c('mby')}>
-								{[m.when, `Shared by ${m.author}${m.authorRelation ? ` (${m.authorRelation})` : ''}`, m.pets.length ? `with ${m.pets.join(', ')}` : '']
+								{[m.when, m.where, `Shared by ${m.author}${m.authorRelation ? ` (${m.authorRelation})` : ''}`, m.pets.length ? `with ${m.pets.join(', ')}` : '']
 									.filter(Boolean)
 									.join(' · ')}
 							</p>

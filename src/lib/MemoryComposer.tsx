@@ -3,11 +3,13 @@ import { useFetcher } from 'react-router';
 import { scoped } from './css.ts';
 import DateField from './DateField.tsx';
 import PersonPicker from './PersonPicker.tsx';
+import PlaceField, { PinIcon } from './PlaceField.tsx';
 import RichEditor from './RichEditor.tsx';
 import { parseDate } from './dates.ts';
 import { isoOf, whenText, type WhenMode } from './memory-when.ts';
 import { fullName, initials, type PersonSummary } from './people-format.ts';
 import { MAX_PHOTOS, petLabel, speciesIcon, type PetSummary } from './pets.ts';
+import { NO_PLACE, type Place } from './places.ts';
 import type { RichNode } from './richtext.ts';
 import styles from './MemoryComposer.module.css';
 
@@ -23,6 +25,7 @@ export interface EditableMemory {
 	happened: string;
 	happenedMode?: WhenMode;
 	happenedTime?: string;
+	place?: Place;
 	media: { id: number; url: string; kind: 'image' | 'video'; caption?: string }[];
 	people: PersonSummary[];
 	pets?: PetSummary[];
@@ -65,6 +68,7 @@ function startFrom(memory: EditableMemory | null, about: Subject, startOpen: Mem
 		whenWords: whenMode === 'text' ? h : '',
 		whenIso: whenMode === 'exact' ? isoOf(h) : '', // exact: yyyy-mm-dd
 		whenTime: whenMode === 'exact' ? (memory?.happenedTime ?? '') : '', // exact: hh:mm
+		place: memory?.place ?? NO_PLACE,
 		people: memory ? [...memory.people] : isPet(about) ? [] : [about],
 		pets: memory ? [...(memory.pets ?? [])] : isPet(about) ? [about] : [],
 		media: (memory?.media ?? []).map((m): Item => ({ key: newKey(), id: m.id, url: m.url, kind: m.kind, caption: m.caption ?? '', progress: null }))
@@ -109,7 +113,7 @@ export default function MemoryComposer({
 }) {
 	const [f, setF] = useState(() => startFrom(memory, about, startOpen));
 	const set = (patch: Partial<typeof f>) => setF((s) => ({ ...s, ...patch }));
-	const { kind, title, doc, caption, whenMode, whenDate, whenWords, whenIso, whenTime, people, pets, media } = f;
+	const { kind, title, doc, caption, whenMode, whenDate, whenWords, whenIso, whenTime, place, people, pets, media } = f;
 	const [dateKey, setDateKey] = useState(0);
 	const [editorKey, setEditorKey] = useState(0);
 	const [error, setError] = useState('');
@@ -467,7 +471,7 @@ export default function MemoryComposer({
 								onChange={(e) => set({ caption: e.target.value })}
 								rows={2}
 								maxLength={5000}
-								placeholder={media.length > 1 ? 'Say something about these photos: who, where, what was happening?' : 'Add a caption: who, where, what was happening?'}
+								placeholder={media.length > 1 ? 'Say something about these photos: who was there, what was happening?' : 'Add a caption: who was there, what was happening?'}
 								aria-label="Caption"
 							></textarea>
 						</>
@@ -532,6 +536,14 @@ export default function MemoryComposer({
 									/>
 								)}
 							</div>
+						</div>
+
+						<div className={c('drow')}>
+							<span className={c('dlab')}>
+								<PinIcon />
+								Where was it? <span className={c('opt')}>optional</span>
+							</span>
+							<PlaceField value={place} onchange={(p) => set({ place: p })} />
 						</div>
 
 						<div className={c('drow')}>

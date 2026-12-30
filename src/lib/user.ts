@@ -6,3 +6,8 @@ export function useUser() {
 	return useRouteLoaderData<typeof loader>('root')?.user ?? null;
 }
 export type PageUser = NonNullable<ReturnType<typeof useUser>>;
+
+/** The Google Maps browser key, or '' when maps aren't set up (places are then just names). */
+export function useMapsKey(): string {
+	return useRouteLoaderData<typeof loader>('root')?.mapsKey ?? '';
+}

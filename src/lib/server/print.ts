@@ -43,6 +43,8 @@ export interface PrintMemory {
 	html: string;
 	caption: string;
 	when: string;
+	/** Where it happened ('' when nobody said). */
+	where: string;
 	/** Photos (each with its own caption) or a video; empty for a story. */
 	media: { url: string; kind: 'image' | 'video'; caption: string }[];
 	/** Pets the memory is also about, by name. */
@@ -216,6 +218,7 @@ function profileOf(id: number, user: SessionUser, ctx: KinContext, withMemories:
 				html: m.html,
 				caption: m.caption,
 				when: whenText({ mode: m.happenedMode, happened: m.happened, time: m.happenedTime }),
+				where: m.place.name,
 				media: m.media.map((x) => ({ url: x.url, kind: x.kind, caption: x.caption })),
 				pets: m.pets.map(petLabel),
 				author: m.author.name,

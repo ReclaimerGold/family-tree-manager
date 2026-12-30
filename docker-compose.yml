@@ -12,6 +12,8 @@ services:
       ADMIN_EMAIL: ${ADMIN_EMAIL:?set ADMIN_EMAIL in .env}
       # "false" = every registration waits for admin approval, even if name + DOB match someone in the tree.
       AUTO_APPROVE_MATCHED: ${AUTO_APPROVE_MATCHED:-true}
+      # Optional: a Google Maps browser key (Maps JavaScript API + Places API (New)), limited to your address.
+      GOOGLE_MAPS_API_KEY: ${GOOGLE_MAPS_API_KEY:-}
     volumes:
       - family-data:/data
     expose:

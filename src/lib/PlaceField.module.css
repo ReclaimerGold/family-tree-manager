@@ -1,0 +1,37 @@
+.pinicon { flex: none; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; color: var(--muted); }
+.words { max-width: 30rem; border-radius: 9px !important; }
+
+/* searching */
+.field { position: relative; max-width: 30rem; }
+.search { position: relative; }
+.search > .pinicon { position: absolute; left: .6rem; top: 50%; transform: translateY(-50%); pointer-events: none; }
+.search input { padding-left: 2rem; padding-right: 2rem; border-radius: 9px; }
+.spin { position: absolute; right: .65rem; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%;
+	border: 2px solid var(--line); border-top-color: var(--link-color); animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.hits { position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 20; list-style: none; margin: 0; padding: .25rem; background: var(--card);
+	border: 1px solid var(--line-color); border-radius: 10px; box-shadow: 0 10px 30px var(--person-box-shadow-2); max-height: 50vh; overflow: auto; }
+.hits li button { display: flex; gap: .55rem; align-items: flex-start; width: 100%; text-align: left; background: none; border: 0; border-radius: 7px; padding: .4rem .5rem; color: var(--ink); }
+.hits li button .pinicon { margin-top: .15rem; }
+.hits li button.on, .hits li button:hover { background: var(--box-color); }
+.hits li button.own { border-top: 1px dashed var(--line); border-radius: 0 0 7px 7px; }
+.hits li:first-child button.own { border-top: 0; border-radius: 7px; }
+.htext { display: flex; flex-direction: column; min-width: 0; }
+.htext small { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.powered { padding: .25rem .5rem .1rem; text-align: right; font-size: 75%; color: var(--muted); }
+.note { font-size: 84%; color: var(--muted); margin-top: .35rem; }
+
+/* picked: a card like a tag on the tree, the name can be changed */
+.chosen { display: flex; align-items: flex-start; gap: .55rem; max-width: 30rem; padding: .45rem .5rem .45rem .65rem; border-radius: 11px;
+	background: color-mix(in srgb, var(--ink) 6%, var(--card)); border: 1px solid var(--line); }
+.chosen > .pinicon { margin-top: .4rem; color: var(--link-color); }
+.cbody { flex: 1; min-width: 0; }
+.chosen input.cname { border: 1px solid transparent; background: transparent; padding: .2rem .35rem; margin-left: -.35rem; border-radius: 7px; font-weight: 700; }
+.chosen input.cname:hover { border-color: var(--line); background: var(--field-color); }
+.chosen input.cname:focus { background: var(--field-color); }
+.csub { display: flex; flex-wrap: wrap; column-gap: .6rem; font-size: 85%; color: var(--muted); }
+.csub a { white-space: nowrap; }
+.muted { color: var(--muted); }
+.chosen .clear { flex: none; display: grid; place-items: center; width: 24px; height: 24px; margin-top: .2rem; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--muted); }
+.chosen .clear:hover { background: var(--box-color); color: var(--ink); }
+.clear svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }

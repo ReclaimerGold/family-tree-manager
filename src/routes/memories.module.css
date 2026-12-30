@@ -3,3 +3,6 @@
 .sharebox { border-radius: 14px; margin-bottom: 1rem; display: grid; gap: .4rem; box-shadow: 0 1px 3px var(--person-box-shadow-1); }
 .memories { margin-top: .25rem; }
 .empty p { margin: .3rem 0; }
+.titlerow { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.maplink { display: inline-flex; align-items: center; gap: .3rem; border-radius: 99px; }
+.maplink svg { color: var(--link-color); }

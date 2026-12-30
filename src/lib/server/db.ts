@@ -219,6 +219,15 @@ const MIGRATIONS: string[] = [
 	);
 	INSERT INTO memory_media (memory_id, media_id, position) SELECT id, media_id, 0 FROM memories WHERE media_id IS NOT NULL;
 	UPDATE memories SET media_id = NULL;
+	`,
+	// 9: where a memory happened: a name, and when picked from Google Maps its address, place id and point
+	`
+	ALTER TABLE memories ADD COLUMN place_name TEXT NOT NULL DEFAULT '';
+	ALTER TABLE memories ADD COLUMN place_address TEXT NOT NULL DEFAULT '';
+	ALTER TABLE memories ADD COLUMN place_id TEXT NOT NULL DEFAULT '';
+	ALTER TABLE memories ADD COLUMN place_lat REAL;
+	ALTER TABLE memories ADD COLUMN place_lng REAL;
+	CREATE INDEX memories_place ON memories (place_name) WHERE place_name <> '';
 	`
 ];
 

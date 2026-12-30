@@ -22,6 +22,8 @@ the whole thing slowly turns into something worth keeping.
   (married, engaged, divorced…), and every relationship worded the way you'd actually say it.
 - **Memories.** Stories, photos and videos, tagged to the people they're about, dated as loosely or as exactly as you
   remember them. Up to 20 photos in one memory, each with its own caption.
+- **Places.** Tag where a memory happened, found on Google Maps or written in your own words ("Grandma's kitchen"),
+  then see every memory on one map of the family's places.
 - **Pets.** The dog you grew up with counts. Pets get their own pages, their own memories, a spot on their owners'
   profiles and on the map, and who had them when. The ones who've crossed the Rainbow Bridge get a little 🌈.
 - **Print or save as PDF.** One person, a family, a whole branch, or everyone: cover page, chart, directory, profiles
@@ -176,9 +178,34 @@ under 18 can read but not post. Authors can edit or delete their own; admins can
 - **Exact**: a real date and time, like 14 Jul 1995, 2:30 pm.
 - **In words**: "summer 1978", "the winter Grandpa got the boat".
 
+**Where was it?** is optional too. Search Google Maps for a place, an address or a town, then rename it to what the
+family calls it ("Grandma's farm"); the pin stays where Google put it. Or keep your own words without a pin. The
+place shows on the memory, and **Places** (from the Memories page, or "places on the map" on someone's profile)
+puts every memory with a pin on one map, with a list of every place beside it.
+
+Google Maps is off until you give it a key (see [Google Maps](#google-maps)); until then places are just names, and
+the Places page is a list.
+
 Photos are re-encoded (max 2560 px, location data removed; the original isn't kept), HEIC must be converted first,
 and videos are stored as uploaded (up to 500 MB). Uploads live in `UPLOAD_DIR` (default `/data/uploads`), so back up
 the whole `/data` volume.
+
+### Google Maps
+
+The place search and the map use Google's **Maps JavaScript API** and **Places API (New)**, which need a browser
+key. Google gives a monthly free allowance that a family site is very unlikely to go past, but it needs a billing
+account on file.
+
+1. In the [Google Cloud console](https://console.cloud.google.com/), make (or pick) a project with billing set up.
+2. Under **APIs & Services → Library**, enable **Maps JavaScript API** and **Places API (New)**.
+3. Under **APIs & Services → Credentials**, create an **API key**. Restrict it: **Website restrictions** with your
+   address (`https://family.example.com/*`, plus `http://localhost:5173/*` for development), and **API
+   restrictions** to the two APIs above.
+4. Put it in `.env` as `GOOGLE_MAPS_API_KEY=...` and run `docker compose up -d` again (or set it before `npm run dev`).
+
+The key reaches the browser (that's how Google's maps work), so the website restriction is what keeps anyone else
+from using it; only approved members are sent it. Google sees the searches typed into the place box and the map
+being viewed, nothing else: memories, names and photos never go to Google.
 
 ## Print or save as PDF
 

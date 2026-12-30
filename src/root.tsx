@@ -86,7 +86,8 @@ const securityMiddleware: Route.MiddlewareFunction = async ({ request, context }
 	for (const c of cookies.outgoing) response.headers.append('Set-Cookie', c);
 	response.headers.set('X-Content-Type-Options', 'nosniff');
 	response.headers.set('X-Frame-Options', 'DENY');
-	response.headers.set('Referrer-Policy', 'same-origin');
+	// Google Maps checks a browser key against the site's address, so it needs the origin (never the path).
+	response.headers.set('Referrer-Policy', MAPS_KEY ? 'strict-origin-when-cross-origin' : 'same-origin');
 	response.headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
 	if (!response.headers.has('Cache-Control')) response.headers.set('Cache-Control', 'private, no-store');
 	return response;
@@ -94,9 +95,14 @@ const securityMiddleware: Route.MiddlewareFunction = async ({ request, context }
 
 export const middleware: Route.MiddlewareFunction[] = [securityMiddleware];
 
+/** A browser key for the Maps JavaScript API and Places API (New), limited to this site's address in Google Cloud. */
+const MAPS_KEY = process.env.GOOGLE_MAPS_API_KEY?.trim() || '';
+
 export function loader({ context }: Route.LoaderArgs) {
 	const u = getUser(context);
 	return {
+		// only members see a map, so only they get the key
+		mapsKey: u?.access.canRead ? MAPS_KEY : '',
 		user: u
 			? { given: u.given, surname: u.surname, status: u.status, personId: u.personId, photo: u.photo, ...u.access }
 			: null
@@ -178,7 +184,7 @@ function Shell({ children }: { children: ReactNode }) {
 	const headerRef = useRef<HTMLElement>(null);
 	const headerHeight = useClientHeight(headerRef, 49);
 	// The home page is a full-screen map, so it gets the whole viewport under the header.
-	const full = matches.some((m) => m.id === 'routes/home');
+	const full = matches.some((m) => m.id === 'routes/home' || m.id === 'routes/places');
 	const reader = !!user?.canRead;
 	const mine = user?.personId ? `/people/${user.personId}` : null;
 
@@ -187,6 +193,7 @@ function Shell({ children }: { children: ReactNode }) {
 		let on: boolean;
 		if (href === '/') on = path === '/';
 		else if (mine && href === mine) on = path === mine || path.startsWith(mine + '/');
+		else if (href === '/memories') on = path.startsWith('/memories') || path.startsWith('/places');
 		else if (href === '/people') on = path.startsWith('/people') && path !== '/people/new' && !(mine && path.startsWith(mine));
 		else on = path.startsWith(href);
 		return on ? ('page' as const) : undefined;

@@ -7,9 +7,14 @@
 .name { font-weight: 700; color: var(--ink); }
 .small { font-size: 85%; }
 .av img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
-.happened { display: inline-flex; align-items: center; gap: .4rem; margin-top: .65rem; padding: .2rem .7rem .2rem .55rem; border-radius: 99px;
+.facts { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .65rem; }
+.happened { display: inline-flex; align-items: center; gap: .4rem; min-width: 0; padding: .2rem .7rem .2rem .55rem; border-radius: 99px;
 	background: color-mix(in srgb, var(--ink) 8%, transparent); font-weight: 600; font-size: 90%; }
+.where { color: var(--ink); max-width: 100%; }
+.where:hover { text-decoration: none; background: color-mix(in srgb, var(--ink) 14%, transparent); }
 .happened svg { flex: none; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; color: var(--muted); }
+.happened.where svg { color: var(--link-color); }
+.wname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .more { position: relative; }
 .more > .link { font-size: 120%; letter-spacing: .1em; padding: .1rem .4rem; text-decoration: none; color: var(--muted); }
